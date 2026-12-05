@@ -189,6 +189,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#fff}
 .wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .3s}
 .wa:hover{transform:scale(1.08)}
+.wa.hide{opacity:0;pointer-events:none;transform:scale(.6)}.wa{transition:transform .3s,opacity .3s}
 
 @media(max-width:1000px){
  .menu{display:none}
@@ -202,9 +203,9 @@ footer a{color:#fff}
 @media(max-width:620px){
  .steps,.qgrid{grid-template-columns:1fr}
  .brand b{display:none}
- .hcopy{bottom:5vh}.hcopy .row .btn{width:calc(100% - 40px)}
+ .hcopy{bottom:5vh;padding:0 18px}.hcopy .row .btn{width:calc(100% - 40px)}
  .scrollhint{display:none}
- .stats{gap:26px}.stats b{font-size:2.3rem}
+ .stats{gap:22px}.stats b{font-size:2.3rem}.stats span{letter-spacing:.12em;font-size:10px}
  .cinfo{padding:34px 26px}
 }
 </style>
@@ -337,14 +338,14 @@ footer a{color:#fff}
 
 <script>
 // ---------- UI ----------
-const hd=document.getElementById('hd'),pb=document.querySelector('.pbar');
+const hd=document.getElementById('hd'),pb=document.querySelector('.pbar'),wa=document.querySelector('.wa');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('.menu a')];
 const figs=[...document.querySelectorAll('.tour figure')],caps=[...document.querySelectorAll('.caps>div')],bars=[...document.querySelectorAll('.tour .bar b')],tn=document.getElementById('tn'),tour=document.querySelector('.tour');
 const pars=[...document.querySelectorAll('[data-par]')];
 function onScroll(){
- const y=scrollY,h=innerHeight;hd.style.top=Math.max(0,pb.offsetHeight-y)+'px';
+ const y=scrollY,h=innerHeight;wa.classList.toggle('hide',innerWidth<620&&y<h*.6);hd.style.top=Math.max(0,pb.offsetHeight-y)+'px';
  hd.classList.toggle('s',y>h*.85 && !(y>tour.offsetTop-80&&y<tour.offsetTop+tour.offsetHeight-h));
  // passeio: cada foto sobe como uma cortina e dá zoom
  const r=tour.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(tour.offsetHeight-h)));const n=figs.length;
@@ -439,7 +440,7 @@ const hc=document.querySelector('.hcopy');
 function fit(){ // enquadra logo + letreiro entre o menu e o texto do hero
  const H=hero.clientHeight,top=Math.max(96,H*.12),bot=hc.offsetTop-Math.max(24,H*.05);const avail=Math.max(120,bot-top);
  const d=C.position.z-.1,vh=2*d*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),px2w=vh/H;
- const content=3.75,sc=Math.min(1.25,avail*px2w/content);G.scale.setScalar(sc);
+ const vw=vh*C.aspect;const content=3.75,sc=Math.min(1.25,avail*px2w/content,vw*.86/5.2);G.scale.setScalar(sc);
  const cy=(top+bot)/2;G.position.y=(H/2-cy)*px2w-(.375*sc)+.0;baseY=G.position.y}
 let baseY=0;
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
