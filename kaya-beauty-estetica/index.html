@@ -377,7 +377,7 @@ window.logoReady=new Promise(res=>{
   x.putImageData(id,0,0);
   const url=c.toDataURL('image/png');
   document.documentElement.style.setProperty('--kbmask',`url(${url})`);
-  res({canvas:c,A,W,H,url});
+  res({canvas:c,A,V,W,H,url});
  }catch(e){res(null)}};
  im.src=REC;
 });
@@ -388,11 +388,23 @@ logoReady.then(L=>{if(!L)document.querySelectorAll('.kb').forEach(k=>{k.classLis
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 const cv=document.getElementById('wall'),hero=document.querySelector('.hero');
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});}catch(e){hero.insertAdjacentHTML('afterbegin','<div class="fallbackwall"><span class="kb" style="width:180px;height:200px"></span></div>');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();S.background=new THREE.Color(0x19a5c3);
-const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
+const pm=new THREE.PMREMGenerator(R);
+// ambiente de reflexo: sala turquesa com faixas de luz de estúdio (o dourado reflete a parede da Kaya)
+const env=new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.SphereGeometry(20,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){vec3 a=vec3(.16,.2,.21),b=vec3(.34,.42,.44),c=vec3(.04,.06,.07);float t=p.y;vec3 col=t>0.?mix(b,a,t):mix(b,c,-t);gl_FragColor=vec4(col,1.);}'})));
+function strip(w,h,x,y,z,k){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k*.97,k*.9),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+strip(9,1.6,-6,7,8,7);strip(1.4,9,9,1,7,5);strip(5,5,0,12,2,3.5);strip(2,7,-10,0,4,2.5);
+// softbox frontal com degradê: dá o brilho polido nas faces do monograma
+{const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#fff');g.addColorStop(.45,'#cfc6b4');g.addColorStop(.62,'#5a5348');g.addColorStop(1,'#a39782');x.fillStyle=g;x.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(16,12),new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(2.2,2.1,1.9),side:THREE.DoubleSide}));m.position.set(0,1,13);m.lookAt(0,0,0);env.add(m)}
+S.environment=pm.fromScene(env,.015).texture;
 const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,9);
 function size(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();fit()}
 
@@ -404,8 +416,8 @@ const wallMat=new THREE.MeshStandardMaterial({color:0x0b7f9c,roughness:.92,metal
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(60,40),wallMat);S.add(wall);
 const amb=new THREE.HemisphereLight(0xe8fbff,0x0b5d70,.75);S.add(amb);
 const spot=new THREE.SpotLight(0xfff2dc,120,40,.6,.9,1.6);spot.position.set(-2.5,4.5,6.5);spot.target.position.set(0,.6,0);S.add(spot,spot.target);
-spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.radius=6;spot.shadow.bias=-.0004;spot.shadow.blurSamples=16;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;wall.receiveShadow=true;
+spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0006;spot.shadow.normalBias=.01;spot.shadow.camera.near=2;spot.shadow.camera.far=20;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;wall.receiveShadow=true;
 const key=new THREE.DirectionalLight(0xffffff,.6);key.position.set(3,2,5);S.add(key);
 
 // monograma dourado em relevo, a partir da máscara do logo real
@@ -422,9 +434,51 @@ function normalFromAlpha(A,W,H){ // altura = alfa desfocado -> mapa de normais (
 function wordmark(){const c=document.createElement('canvas');c.width=2048;c.height=200;const x=c.getContext('2d');x.fillStyle='#15233a';x.textAlign='center';x.textBaseline='middle';
  x.font='500 120px Montserrat, sans-serif';const txt='KAYA BEAUTY';const sp=58;let w=0;for(const ch of txt)w+=x.measureText(ch).width+sp;w-=sp;let px=1024-w/2;x.textAlign='left';for(const ch of txt){x.fillText(ch,px,104);px+=x.measureText(ch).width+sp}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+// ---- monograma em 3D: contorno do logo real -> forma extrudada com chanfro ----
+function boxBlur(src,W,H,r){const t=new Float32Array(W*H),o=new Float32Array(W*H),n=2*r+1;
+ for(let y=0;y<H;y++){let s=0;const row=y*W;for(let x=-r;x<=r;x++)s+=src[row+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[row+x]=s/n;s+=src[row+Math.min(W-1,x+r+1)]-src[row+Math.max(0,x-r)]}}
+ for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){o[y*W+x]=s/n;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}return o}
+function trace(F,W,H,iso){
+ const val=(x,y)=>(x<0||y<0||x>=W||y>=H)?-999:F[y*W+x];const pts=new Map(),adj=new Map();
+ const link=(a,b)=>{if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a)};
+ const hk=(x,y)=>{const k=x+','+y+'h';if(!pts.has(k)){const a=val(x,y),b=val(x+1,y);pts.set(k,[x+(iso-a)/(b-a),y])}return k};
+ const vk=(x,y)=>{const k=x+','+y+'v';if(!pts.has(k)){const a=val(x,y),b=val(x,y+1);pts.set(k,[x,y+(iso-a)/(b-a)])}return k};
+ for(let y=-1;y<H;y++)for(let x=-1;x<W;x++){
+  const a=val(x,y),b=val(x+1,y),c=val(x+1,y+1),d=val(x,y+1);const tl=a>iso,tr=b>iso,br=c>iso,bl=d>iso;
+  if(tl===tr&&tr===br&&br===bl)continue;
+  const K={t:()=>hk(x,y),r:()=>vk(x+1,y),b:()=>hk(x,y+1),l:()=>vk(x,y)};const e=[];
+  if(tl!==tr)e.push('t');if(tr!==br)e.push('r');if(br!==bl)e.push('b');if(bl!==tl)e.push('l');
+  if(e.length===2)link(K[e[0]](),K[e[1]]());
+  else{const ce=(a+b+c+d)/4>iso;if(tl===ce){link(K.t(),K.r());link(K.b(),K.l())}else{link(K.t(),K.l());link(K.r(),K.b())}}}
+ const seen=new Set(),loops=[];
+ for(const k of adj.keys()){if(seen.has(k))continue;const L=[];let prev=null,cur=k;
+  while(cur!==undefined&&!seen.has(cur)){seen.add(cur);L.push(pts.get(cur));const n=adj.get(cur);const nx=n[0]!==prev?n[0]:n[1];prev=cur;cur=nx}
+  if(L.length>6)loops.push(L)}
+ return loops}
+const area=L=>{let s=0;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
+function rdp(P,eps){if(P.length<3)return P;const a=P[0],b=P[P.length-1];let md=0,mi=0;const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+ for(let i=1;i<P.length-1;i++){const d=Math.abs(dy*P[i][0]-dx*P[i][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>md){md=d;mi=i}}
+ if(md>eps){const L=rdp(P.slice(0,mi+1),eps),Rr=rdp(P.slice(mi),eps);return L.slice(0,-1).concat(Rr)}return[a,b]}
+function inside(pt,L){let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function logoGeometry(L,w,h){
+ const F=boxBlur(boxBlur(L.V,L.W,L.H,2),L.W,L.H,2);
+ let loops=trace(F,L.W,L.H,24).filter(l=>Math.abs(area(l))>260).map(l=>{const q=rdp(l.concat([l[0]]),.45);q.pop();return q}).filter(l=>l.length>3);
+ if(!loops.length)return null;
+ const info=loops.map(l=>({l,a:Math.abs(area(l)),depth:0,parent:null}));
+ info.forEach(o=>{info.forEach(p=>{if(p!==o&&p.a>o.a&&inside(o.l[0],p.l)){o.depth++;if(!o.parent||p.a<o.parent.a)o.parent=p}})});
+ const toV=([x,y])=>new THREE.Vector2((x/L.W-.5)*w,-(y/L.H-.5)*h);
+ const shapes=[];const map=new Map();
+ info.filter(o=>o.depth%2===0).forEach(o=>{const sh=new THREE.Shape(o.l.map(toV));shapes.push(sh);map.set(o,sh)});
+ info.filter(o=>o.depth%2===1&&o.parent&&map.has(o.parent)).forEach(o=>map.get(o.parent).holes.push(new THREE.Path(o.l.map(toV))));
+ let g=new THREE.ExtrudeGeometry(shapes,{depth:.07,bevelEnabled:true,bevelThickness:.03,bevelSize:.0055,bevelSegments:5,curveSegments:1,steps:1});
+ g=toCreasedNormals(g,Math.PI/3.2);g.computeBoundingBox();return g}
 Promise.all([logoReady,document.fonts.ready]).then(([L])=>{
- const h=3.0;
- if(L){
+ const h=3.0;let geo=null;
+ if(L){try{geo=logoGeometry(L,h*L.W/L.H,h)}catch(e){console.warn('logo3d',e)}}
+ if(geo){
+  const gold=new THREE.MeshPhysicalMaterial({color:0xf2c878,metalness:1,roughness:.2,clearcoat:.35,clearcoatRoughness:.12,envMapIntensity:1.35,specularIntensity:1});
+  logoMesh=new THREE.Mesh(geo,gold);logoMesh.position.set(0,.75,.09);logoMesh.castShadow=true;G.add(logoMesh);
+ }else if(L){
   const tex=new THREE.CanvasTexture(L.canvas);const nrm=normalFromAlpha(L.A,L.W,L.H);
   const w=h*L.W/L.H;
   const mat=new THREE.MeshPhysicalMaterial({color:0xd9b46a,metalness:1,roughness:.22,clearcoat:.6,clearcoatRoughness:.15,alphaMap:tex,transparent:true,alphaTest:.35,normalMap:nrm,normalScale:new THREE.Vector2(1.4,1.4),envMapIntensity:1.5,side:THREE.DoubleSide});
