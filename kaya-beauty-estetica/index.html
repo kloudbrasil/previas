@@ -387,6 +387,7 @@ logoReady.then(L=>{if(!L)document.querySelectorAll('.kb').forEach(k=>{k.classLis
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+const Q=new URLSearchParams(location.search);
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 const cv=document.getElementById('wall'),hero=document.querySelector('.hero');
@@ -462,10 +463,10 @@ function rdp(P,eps){if(P.length<3)return P;const a=P[0],b=P[P.length-1];let md=0
 function inside(pt,L){let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function smoothLoop(l,sig){if(sig<=0)return l;const n=l.length,r=Math.ceil(sig*2.5),wts=[];let ws=0;for(let k=-r;k<=r;k++){const v=Math.exp(-k*k/(2*sig*sig));wts.push(v);ws+=v}
  const o=new Array(n);for(let i=0;i<n;i++){let x=0,y=0;for(let k=-r;k<=r;k++){const p=l[(i+k+n*4)%n],v=wts[k+r];x+=p[0]*v;y+=p[1]*v}o[i]=[x/ws,y/ws]}return o}
-const Q=new URLSearchParams(location.search);const P={iso:+(Q.get('iso')||18),br:+(Q.get('br')||2),sig:+(Q.get('sig')||5),eps:+(Q.get('eps')||.35)};
+const P={iso:+(Q.get('iso')||18),br:+(Q.get('br')||2),sig:+(Q.get('sig')||5),eps:+(Q.get('eps')||.35)};
 function logoGeometry(L,w,h){
  const F=boxBlur(boxBlur(L.V,L.W,L.H,P.br),L.W,L.H,P.br);
- let loops=trace(F,L.W,L.H,P.iso).filter(l=>Math.abs(area(l))>260).map(l=>{const q=rdp(smoothLoop(l,l.length>60?P.sig:0).concat([l[0]]),P.eps);q.pop();return q}).filter(l=>l.length>3);
+ let loops=trace(F,L.W,L.H,P.iso).filter(l=>Math.abs(area(l))>260).map(l=>{const sm=smoothLoop(l,l.length>60?P.sig:0);const q=rdp(sm.concat([sm[0]]),P.eps);q.pop();return q}).filter(l=>l.length>3);
  if(!loops.length)return null;
  const info=loops.map(l=>({l,a:Math.abs(area(l)),depth:0,parent:null}));
  info.forEach(o=>{info.forEach(p=>{if(p!==o&&p.a>o.a&&inside(o.l[0],p.l)){o.depth++;if(!o.parent||p.a<o.parent.a)o.parent=p}})});
@@ -497,7 +498,7 @@ const hc=document.querySelector('.hcopy');
 function fit(){ // enquadra logo + letreiro entre o menu e o texto do hero
  const H=hero.clientHeight,top=Math.max(96,H*.12),bot=hc.offsetTop-Math.max(24,H*.05);const avail=Math.max(120,bot-top);
  const d=C.position.z-.1,vh=2*d*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),px2w=vh/H;
- const vw=vh*C.aspect;const content=3.75,sc=Math.min(1.25,avail*px2w/content,vw*.86/5.2);G.scale.setScalar(sc);
+ const vw=vh*C.aspect;const content=3.75,sc=Math.min(1.25,avail*px2w/content,vw*.86/5.2);G.scale.setScalar(Q.has('big')?sc*2.6:sc);
  const cy=(top+bot)/2;G.position.y=(H/2-cy)*px2w-(.375*sc)+.0;baseY=G.position.y}
 let baseY=0;
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
