@@ -360,34 +360,17 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-// ---------- Logo real: extraído da parede da recepção (letras douradas sobre o turquesa) ----------
-const REC='https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R85mnHRey21oqCKFXsQ3ACSCRwgTMu63gj0_kp-edcHZ7EyU8aHMsUJPEyjm-31JMpbZkksLQBNJji1TWXYgEEv0sUCrH1y2kaGF5U3n-jzUgl8H0ZdXRMfBJEb3YOdh0MLn98Oe2YnM0=s0';
-function smooth(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
-window.logoReady=new Promise(res=>{
- const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>res(null);
- im.onload=()=>{try{
-  const sx=445,sy=378,sw=265,sh=288,S=4,W=sw*S,H=sh*S;
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
-  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,sw,sh,0,0,W,H);
-  const id=x.getImageData(0,0,W,H),d=id.data;const A=new Float32Array(W*H);
-  const V=new Float32Array(W*H);for(let i=0;i<W*H;i++)V[i]=d[i*4]-d[i*4+2];
-  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;const v=(V[i]*4+V[i-1]+V[i+1]+V[i-W]+V[i+W])/8;A[i]=smooth(8,40,v)}
-  // máscara (branco + alfa)
-  for(let i=0;i<W*H;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=A[i]*255}
-  x.putImageData(id,0,0);
-  const url=c.toDataURL('image/png');
-  document.documentElement.style.setProperty('--kbmask',`url(${url})`);
-  res({canvas:c,A,V,W,H,url});
- }catch(e){res(null)}};
- im.src=REC;
-});
-logoReady.then(L=>{if(!L)document.querySelectorAll('.kb').forEach(k=>{k.classList.add('fallback');k.textContent='KB'})});
+// ---------- Monograma KB (redesenhado em vetor a partir do letreiro da recepção) ----------
+const KB_VB=[888,968];
+const KB_D="M122.5 579.6 126.7 612.8 132.4 642.0 135.5 654.9 139.0 667.1 143.0 678.6 147.0 688.6 151.3 698.2 157.2 709.6 162.2 718.3 168.8 728.4 175.9 738.0 184.8 749.1 192.7 757.9 202.6 768.1 220.6 784.2 230.3 791.8 240.4 799.1 251.3 806.3 262.6 813.1 274.3 819.5 287.0 825.8 300.2 831.7 316.5 838.4 343.2 847.9 383.7 860.3 416.1 869.2 417.7 868.8 418.0 867.2 416.0 861.1 415.1 860.2 376.5 848.9 346.0 838.9 325.1 831.0 304.2 821.7 291.0 814.9 277.3 806.5 264.5 797.6 254.4 789.4 240.5 776.4 227.7 762.5 214.7 746.1 204.0 730.7 193.1 713.0 182.4 693.1 173.2 672.9 165.1 652.5 157.2 628.2 150.5 602.1 145.4 576.0 141.9 549.8 139.8 521.8 139.2 493.7 140.2 465.7 142.6 441.4 145.7 422.7 150.7 402.2 155.7 387.4 163.1 370.5 172.3 353.8 183.4 337.0 199.0 316.5 210.0 303.1 211.7 302.4 224.0 316.0 232.8 326.4 241.4 337.3 249.8 348.7 257.8 360.8 264.6 371.8 272.0 385.1 280.1 400.6 296.0 434.7 311.1 471.8 325.2 511.1 348.3 580.5 358.8 610.5 370.9 642.3 383.6 671.9 394.7 695.3 407.1 719.6 447.1 791.5 448.1 792.3 458.0 793.7 455.9 923.3 448.3 940.9 445.6 945.1 443.4 947.5 440.3 950.0 434.7 953.3 409.7 963.3 408.9 964.5 409.3 965.8 410.4 966.3 470.5 968.3 494.8 968.2 539.5 967.3 540.9 966.4 592.8 964.2 650.8 960.4 690.3 956.3 709.9 953.6 725.1 951.1 739.7 948.0 755.1 944.2 769.7 939.8 780.9 935.8 793.2 930.5 804.2 924.7 814.5 918.3 825.4 910.1 834.9 901.3 843.4 891.9 850.8 882.1 857.1 871.8 863.4 859.5 867.7 848.8 871.6 835.9 874.3 823.1 875.7 810.2 875.8 799.1 874.8 786.2 872.8 775.3 869.7 764.2 865.6 753.3 860.3 742.4 854.8 733.3 847.1 722.6 839.7 713.8 831.1 704.9 821.7 696.4 811.5 688.3 800.0 680.1 787.7 672.5 775.0 665.3 763.8 659.7 749.4 653.2 728.6 644.7 713.9 639.3 732.5 639.3 733.4 639.0 734.1 637.9 734.1 632.4 737.4 632.0 764.1 610.8 789.1 589.7 806.1 574.3 817.4 562.9 826.2 553.4 834.4 543.8 841.8 534.3 849.7 523.0 855.7 513.4 861.9 502.1 867.4 490.7 872.1 479.3 876.1 468.0 879.5 456.6 882.7 443.4 884.8 432.0 886.6 418.7 887.7 407.3 888.2 393.9 888.1 382.4 887.3 369.0 885.9 355.6 883.8 342.3 881.1 329.2 877.9 316.5 874.1 304.0 869.8 292.1 864.3 279.1 858.3 266.8 851.6 255.2 844.2 244.0 836.2 233.3 826.2 221.5 815.2 210.1 804.3 199.9 792.5 189.9 779.2 179.7 766.5 170.9 752.3 162.1 738.9 154.6 724.8 147.4 708.3 140.0 691.0 133.0 675.6 127.6 658.4 122.2 640.5 117.4 622.1 113.2 602.0 109.4 585.4 106.9 564.4 104.5 547.3 103.2 525.3 102.3 507.6 102.3 490.0 102.8 472.8 103.9 455.6 105.6 434.4 108.5 417.9 111.3 401.6 114.7 408.9 92.0 413.2 82.1 418.7 73.6 427.0 64.4 438.8 54.7 451.0 46.5 463.7 40.1 498.2 25.2 498.9 24.4 499.0 23.2 498.5 22.5 497.7 22.1 438.6 16.4 414.1 14.9 368.4 13.1 367.1 14.0 367.1 15.5 378.0 28.9 382.3 35.8 385.5 44.4 387.5 54.0 388.8 66.6 388.9 77.3 388.0 89.6 384.9 118.9 365.3 124.5 345.3 131.2 323.6 139.7 303.5 148.6 283.3 158.7 264.9 169.2 248.6 179.4 232.0 190.9 217.3 202.3 202.6 214.8 188.2 228.6 175.5 242.0 163.2 256.2 150.7 272.2 139.1 288.4 125.7 308.7 128.1 68.8 129.5 49.2 130.6 42.7 133.3 34.4 136.1 28.2 139.0 23.8 141.6 20.9 144.9 18.4 161.3 10.1 162.0 9.3 162.0 8.2 161.5 7.5 160.7 7.1 112.8 2.0 89.2 0.3 75.8 0.0 62.9 0.3 16.0 3.2 15.0 4.2 15.2 5.6 30.0 22.9 33.3 27.8 35.8 33.3 37.1 37.6 38.4 44.4 40.9 68.8 37.8 238.0 32.9 598.5 28.6 616.1 26.8 620.3 25.2 622.7 23.1 624.9 19.1 627.9 0.6 637.4 0.0 638.3 0.0 639.3 1.3 640.3 37.5 644.6 54.4 646.3 77.0 647.7 116.2 649.1 117.1 647.7 116.0 636.1 116.2 629.6 117.7 623.1 122.1 608.9 122.5 579.6ZM214.5 298.2 220.7 285.9 228.2 272.9 234.9 262.8 243.7 251.3 253.7 239.3 264.9 227.2 277.0 214.9 290.2 202.6 301.3 192.9 314.9 182.1 326.1 174.0 336.6 167.2 347.8 160.6 357.6 155.6 370.9 149.7 382.6 145.1 394.9 141.1 408.8 137.3 423.6 134.1 439.0 131.5 455.6 129.4 469.8 128.1 488.0 127.2 506.6 126.9 522.2 127.1 541.9 127.9 561.5 129.4 580.6 131.6 599.6 134.3 614.5 136.9 631.9 140.7 648.1 144.8 672.6 152.5 683.1 156.5 695.3 161.8 704.6 166.3 715.3 172.2 724.4 177.9 734.5 185.1 742.2 191.3 750.2 198.6 757.5 206.1 765.2 215.0 772.0 224.0 778.2 233.2 783.8 242.6 788.9 252.3 794.2 263.9 798.8 276.0 802.5 287.2 806.2 300.3 808.9 312.3 811.5 326.4 813.3 338.9 814.7 353.5 815.4 368.3 815.5 381.3 815.0 396.1 814.0 409.2 812.5 422.2 810.4 435.3 807.7 448.3 804.4 461.5 801.0 472.6 797.0 483.8 788.3 504.4 778.2 523.3 772.3 532.6 765.8 542.0 752.3 559.3 736.6 576.6 712.6 599.9 692.0 618.1 673.8 618.3 618.6 617.0 535.9 616.2 542.1 393.8 544.1 370.7 545.4 365.8 547.9 360.8 552.0 355.4 557.1 350.6 561.7 347.1 566.0 344.6 586.3 336.1 587.0 335.3 587.0 334.2 586.5 333.4 585.6 333.1 534.8 328.8 509.5 327.3 480.8 326.9 428.7 328.3 427.9 329.4 428.3 330.7 448.2 348.5 452.7 353.7 455.1 357.5 457.1 361.9 459.2 369.2 463.9 398.8 460.0 664.7 453.3 665.1 439.3 647.6 428.1 632.2 418.1 617.2 407.3 599.2 388.1 563.8 349.3 487.3 331.6 453.5 313.7 421.6 295.4 391.7 282.8 373.1 270.9 356.7 256.8 338.7 240.7 319.2 225.5 301.4 214.5 298.2ZM531.2 774.0 535.1 642.1 675.9 639.6 675.9 641.0 676.5 641.9 712.2 666.7 729.4 680.2 743.5 692.4 754.0 703.0 765.0 715.5 773.1 726.4 780.8 738.6 788.0 752.6 793.1 765.3 797.5 780.5 799.9 793.9 800.9 807.1 800.5 820.1 798.5 835.0 795.2 848.9 743.2 843.2 693.0 836.3 654.1 829.1 640.1 825.8 622.8 821.1 608.6 816.5 595.7 811.6 582.1 805.6 569.3 799.1 553.2 789.4 533.9 775.9 531.2 774.0ZM530.3 809.2 536.9 815.3 545.0 821.2 554.1 826.6 562.4 830.7 571.1 834.0 582.7 837.5 595.0 840.5 609.5 843.4 639.6 847.5 678.1 851.0 730.2 853.8 793.1 856.2 787.7 871.6 782.1 883.6 776.8 892.7 769.8 902.0 761.6 909.9 752.0 916.8 741.8 922.4 730.4 927.2 715.5 931.9 699.1 935.9 680.5 939.2 656.4 942.5 631.9 944.9 592.8 947.7 531.1 950.6 529.8 945.1 528.1 933.6 530.3 809.2ZM134.3 326.1 125.5 334.3 125.6 320.6 134.3 326.1ZM200.5 276.7 211.9 260.8 222.8 246.7 234.5 233.1 242.7 224.6 252.5 216.3 265.3 207.1 274.0 201.5 292.5 190.7 271.6 207.1 259.5 217.7 247.4 229.5 221.0 257.2 200.5 276.7Z";
+const KB_SVG=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${KB_VB[0]} ${KB_VB[1]}'><path fill-rule='evenodd' d='${KB_D}'/></svg>`;
+document.documentElement.style.setProperty('--kbmask',`url("data:image/svg+xml,${encodeURIComponent(KB_SVG)}")`);
+window.KB_RINGS=[[122.5,579.6,126.7,612.8,132.4,642.0,135.5,654.9,139.0,667.1,143.0,678.6,147.0,688.6,151.3,698.2,157.2,709.6,162.2,718.3,168.8,728.4,175.9,738.0,184.8,749.1,192.7,757.9,202.6,768.1,220.6,784.2,230.3,791.8,240.4,799.1,251.3,806.3,262.6,813.1,274.3,819.5,287.0,825.8,300.2,831.7,316.5,838.4,343.2,847.9,383.7,860.3,416.1,869.2,417.7,868.8,418.0,867.2,416.0,861.1,415.1,860.2,376.5,848.9,346.0,838.9,325.1,831.0,304.2,821.7,291.0,814.9,277.3,806.5,264.5,797.6,254.4,789.4,240.5,776.4,227.7,762.5,214.7,746.1,204.0,730.7,193.1,713.0,182.4,693.1,173.2,672.9,165.1,652.5,157.2,628.2,150.5,602.1,145.4,576.0,141.9,549.8,139.8,521.8,139.2,493.7,140.2,465.7,142.6,441.4,145.7,422.7,150.7,402.2,155.7,387.4,163.1,370.5,172.3,353.8,183.4,337.0,199.0,316.5,210.0,303.1,211.7,302.4,224.0,316.0,232.8,326.4,241.4,337.3,249.8,348.7,257.8,360.8,264.6,371.8,272.0,385.1,280.1,400.6,296.0,434.7,311.1,471.8,325.2,511.1,348.3,580.5,358.8,610.5,370.9,642.3,383.6,671.9,394.7,695.3,407.1,719.6,447.1,791.5,448.1,792.3,458.0,793.7,455.9,923.3,448.3,940.9,445.6,945.1,443.4,947.5,440.3,950.0,434.7,953.3,409.7,963.3,408.9,964.5,409.3,965.8,410.4,966.3,470.5,968.3,494.8,968.2,539.5,967.3,540.9,966.4,592.8,964.2,650.8,960.4,690.3,956.3,709.9,953.6,725.1,951.1,739.7,948.0,755.1,944.2,769.7,939.8,780.9,935.8,793.2,930.5,804.2,924.7,814.5,918.3,825.4,910.1,834.9,901.3,843.4,891.9,850.8,882.1,857.1,871.8,863.4,859.5,867.7,848.8,871.6,835.9,874.3,823.1,875.7,810.2,875.8,799.1,874.8,786.2,872.8,775.3,869.7,764.2,865.6,753.3,860.3,742.4,854.8,733.3,847.1,722.6,839.7,713.8,831.1,704.9,821.7,696.4,811.5,688.3,800.0,680.1,787.7,672.5,775.0,665.3,763.8,659.7,749.4,653.2,728.6,644.7,713.9,639.3,732.5,639.3,733.4,639.0,734.1,637.9,734.1,632.4,737.4,632.0,764.1,610.8,789.1,589.7,806.1,574.3,817.4,562.9,826.2,553.4,834.4,543.8,841.8,534.3,849.7,523.0,855.7,513.4,861.9,502.1,867.4,490.7,872.1,479.3,876.1,468.0,879.5,456.6,882.7,443.4,884.8,432.0,886.6,418.7,887.7,407.3,888.2,393.9,888.1,382.4,887.3,369.0,885.9,355.6,883.8,342.3,881.1,329.2,877.9,316.5,874.1,304.0,869.8,292.1,864.3,279.1,858.3,266.8,851.6,255.2,844.2,244.0,836.2,233.3,826.2,221.5,815.2,210.1,804.3,199.9,792.5,189.9,779.2,179.7,766.5,170.9,752.3,162.1,738.9,154.6,724.8,147.4,708.3,140.0,691.0,133.0,675.6,127.6,658.4,122.2,640.5,117.4,622.1,113.2,602.0,109.4,585.4,106.9,564.4,104.5,547.3,103.2,525.3,102.3,507.6,102.3,490.0,102.8,472.8,103.9,455.6,105.6,434.4,108.5,417.9,111.3,401.6,114.7,408.9,92.0,413.2,82.1,418.7,73.6,427.0,64.4,438.8,54.7,451.0,46.5,463.7,40.1,498.2,25.2,498.9,24.4,499.0,23.2,498.5,22.5,497.7,22.1,438.6,16.4,414.1,14.9,368.4,13.1,367.1,14.0,367.1,15.5,378.0,28.9,382.3,35.8,385.5,44.4,387.5,54.0,388.8,66.6,388.9,77.3,388.0,89.6,384.9,118.9,365.3,124.5,345.3,131.2,323.6,139.7,303.5,148.6,283.3,158.7,264.9,169.2,248.6,179.4,232.0,190.9,217.3,202.3,202.6,214.8,188.2,228.6,175.5,242.0,163.2,256.2,150.7,272.2,139.1,288.4,125.7,308.7,128.1,68.8,129.5,49.2,130.6,42.7,133.3,34.4,136.1,28.2,139.0,23.8,141.6,20.9,144.9,18.4,161.3,10.1,162.0,9.3,162.0,8.2,161.5,7.5,160.7,7.1,112.8,2.0,89.2,0.3,75.8,0.0,62.9,0.3,16.0,3.2,15.0,4.2,15.2,5.6,30.0,22.9,33.3,27.8,35.8,33.3,37.1,37.6,38.4,44.4,40.9,68.8,37.8,238.0,32.9,598.5,28.6,616.1,26.8,620.3,25.2,622.7,23.1,624.9,19.1,627.9,0.6,637.4,0.0,638.3,0.0,639.3,1.3,640.3,37.5,644.6,54.4,646.3,77.0,647.7,116.2,649.1,117.1,647.7,116.0,636.1,116.2,629.6,117.7,623.1,122.1,608.9,122.5,579.6],[214.5,298.2,220.7,285.9,228.2,272.9,234.9,262.8,243.7,251.3,253.7,239.3,264.9,227.2,277.0,214.9,290.2,202.6,301.3,192.9,314.9,182.1,326.1,174.0,336.6,167.2,347.8,160.6,357.6,155.6,370.9,149.7,382.6,145.1,394.9,141.1,408.8,137.3,423.6,134.1,439.0,131.5,455.6,129.4,469.8,128.1,488.0,127.2,506.6,126.9,522.2,127.1,541.9,127.9,561.5,129.4,580.6,131.6,599.6,134.3,614.5,136.9,631.9,140.7,648.1,144.8,672.6,152.5,683.1,156.5,695.3,161.8,704.6,166.3,715.3,172.2,724.4,177.9,734.5,185.1,742.2,191.3,750.2,198.6,757.5,206.1,765.2,215.0,772.0,224.0,778.2,233.2,783.8,242.6,788.9,252.3,794.2,263.9,798.8,276.0,802.5,287.2,806.2,300.3,808.9,312.3,811.5,326.4,813.3,338.9,814.7,353.5,815.4,368.3,815.5,381.3,815.0,396.1,814.0,409.2,812.5,422.2,810.4,435.3,807.7,448.3,804.4,461.5,801.0,472.6,797.0,483.8,788.3,504.4,778.2,523.3,772.3,532.6,765.8,542.0,752.3,559.3,736.6,576.6,712.6,599.9,692.0,618.1,673.8,618.3,618.6,617.0,535.9,616.2,542.1,393.8,544.1,370.7,545.4,365.8,547.9,360.8,552.0,355.4,557.1,350.6,561.7,347.1,566.0,344.6,586.3,336.1,587.0,335.3,587.0,334.2,586.5,333.4,585.6,333.1,534.8,328.8,509.5,327.3,480.8,326.9,428.7,328.3,427.9,329.4,428.3,330.7,448.2,348.5,452.7,353.7,455.1,357.5,457.1,361.9,459.2,369.2,463.9,398.8,460.0,664.7,453.3,665.1,439.3,647.6,428.1,632.2,418.1,617.2,407.3,599.2,388.1,563.8,349.3,487.3,331.6,453.5,313.7,421.6,295.4,391.7,282.8,373.1,270.9,356.7,256.8,338.7,240.7,319.2,225.5,301.4,214.5,298.2],[531.2,774.0,535.1,642.1,675.9,639.6,675.9,641.0,676.5,641.9,712.2,666.7,729.4,680.2,743.5,692.4,754.0,703.0,765.0,715.5,773.1,726.4,780.8,738.6,788.0,752.6,793.1,765.3,797.5,780.5,799.9,793.9,800.9,807.1,800.5,820.1,798.5,835.0,795.2,848.9,743.2,843.2,693.0,836.3,654.1,829.1,640.1,825.8,622.8,821.1,608.6,816.5,595.7,811.6,582.1,805.6,569.3,799.1,553.2,789.4,533.9,775.9,531.2,774.0],[530.3,809.2,536.9,815.3,545.0,821.2,554.1,826.6,562.4,830.7,571.1,834.0,582.7,837.5,595.0,840.5,609.5,843.4,639.6,847.5,678.1,851.0,730.2,853.8,793.1,856.2,787.7,871.6,782.1,883.6,776.8,892.7,769.8,902.0,761.6,909.9,752.0,916.8,741.8,922.4,730.4,927.2,715.5,931.9,699.1,935.9,680.5,939.2,656.4,942.5,631.9,944.9,592.8,947.7,531.1,950.6,529.8,945.1,528.1,933.6,530.3,809.2],[134.3,326.1,125.5,334.3,125.6,320.6,134.3,326.1],[200.5,276.7,211.9,260.8,222.8,246.7,234.5,233.1,242.7,224.6,252.5,216.3,265.3,207.1,274.0,201.5,292.5,190.7,271.6,207.1,259.5,217.7,247.4,229.5,221.0,257.2,200.5,276.7]];window.KB_VB=KB_VB;
 </script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const Q=new URLSearchParams(location.search);
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 const cv=document.getElementById('wall'),hero=document.querySelector('.hero');
@@ -424,72 +407,24 @@ const key=new THREE.DirectionalLight(0xffffff,.6);key.position.set(3,2,5);S.add(
 // monograma dourado em relevo, a partir da máscara do logo real
 const G=new THREE.Group();S.add(G);
 let logoMesh,wm;
-function normalFromAlpha(A,W,H){ // altura = alfa desfocado -> mapa de normais (dá o chanfro do metal)
- const r=10,tmp=new Float32Array(W*H),h=new Float32Array(W*H);
- for(let y=0;y<H;y++){let s=0;for(let x=-r;x<=r;x++)s+=A[y*W+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){tmp[y*W+x]=s/(2*r+1);s+=A[y*W+Math.min(W-1,x+r+1)]-A[y*W+Math.max(0,x-r)]}}
- for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=tmp[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){h[y*W+x]=s/(2*r+1);s+=tmp[Math.min(H-1,y+r+1)*W+x]-tmp[Math.max(0,y-r)*W+x]}}
- const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const id=x.createImageData(W,H),d=id.data,k=9;
- for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;const dx=(h[y*W+Math.min(W-1,X+1)]-h[y*W+Math.max(0,X-1)])*k,dy=(h[Math.min(H-1,y+1)*W+X]-h[Math.max(0,y-1)*W+X])*k;const l=Math.hypot(dx,dy,1);
-  d[i*4]=(-dx/l*.5+.5)*255;d[i*4+1]=(dy/l*.5+.5)*255;d[i*4+2]=(1/l*.5+.5)*255;d[i*4+3]=255}
- x.putImageData(id,0,0);const t=new THREE.CanvasTexture(c);return t}
 function wordmark(){const c=document.createElement('canvas');c.width=2048;c.height=200;const x=c.getContext('2d');x.fillStyle='#15233a';x.textAlign='center';x.textBaseline='middle';
  x.font='500 120px Montserrat, sans-serif';const txt='KAYA BEAUTY';const sp=58;let w=0;for(const ch of txt)w+=x.measureText(ch).width+sp;w-=sp;let px=1024-w/2;x.textAlign='left';for(const ch of txt){x.fillText(ch,px,104);px+=x.measureText(ch).width+sp}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-// ---- monograma em 3D: contorno do logo real -> forma extrudada com chanfro ----
-function boxBlur(src,W,H,r){const t=new Float32Array(W*H),o=new Float32Array(W*H),n=2*r+1;
- for(let y=0;y<H;y++){let s=0;const row=y*W;for(let x=-r;x<=r;x++)s+=src[row+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[row+x]=s/n;s+=src[row+Math.min(W-1,x+r+1)]-src[row+Math.max(0,x-r)]}}
- for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){o[y*W+x]=s/n;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}return o}
-function trace(F,W,H,iso){
- const val=(x,y)=>(x<0||y<0||x>=W||y>=H)?-999:F[y*W+x];const pts=new Map(),adj=new Map();
- const link=(a,b)=>{if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a)};
- const hk=(x,y)=>{const k=x+','+y+'h';if(!pts.has(k)){const a=val(x,y),b=val(x+1,y);pts.set(k,[x+(iso-a)/(b-a),y])}return k};
- const vk=(x,y)=>{const k=x+','+y+'v';if(!pts.has(k)){const a=val(x,y),b=val(x,y+1);pts.set(k,[x,y+(iso-a)/(b-a)])}return k};
- for(let y=-1;y<H;y++)for(let x=-1;x<W;x++){
-  const a=val(x,y),b=val(x+1,y),c=val(x+1,y+1),d=val(x,y+1);const tl=a>iso,tr=b>iso,br=c>iso,bl=d>iso;
-  if(tl===tr&&tr===br&&br===bl)continue;
-  const K={t:()=>hk(x,y),r:()=>vk(x+1,y),b:()=>hk(x,y+1),l:()=>vk(x,y)};const e=[];
-  if(tl!==tr)e.push('t');if(tr!==br)e.push('r');if(br!==bl)e.push('b');if(bl!==tl)e.push('l');
-  if(e.length===2)link(K[e[0]](),K[e[1]]());
-  else{const ce=(a+b+c+d)/4>iso;if(tl===ce){link(K.t(),K.r());link(K.b(),K.l())}else{link(K.t(),K.l());link(K.r(),K.b())}}}
- const seen=new Set(),loops=[];
- for(const k of adj.keys()){if(seen.has(k))continue;const L=[];let prev=null,cur=k;
-  while(cur!==undefined&&!seen.has(cur)){seen.add(cur);L.push(pts.get(cur));const n=adj.get(cur);const nx=n[0]!==prev?n[0]:n[1];prev=cur;cur=nx}
-  if(L.length>6)loops.push(L)}
- return loops}
-const area=L=>{let s=0;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
-function rdp(P,eps){if(P.length<3)return P;const a=P[0],b=P[P.length-1];let md=0,mi=0;const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
- for(let i=1;i<P.length-1;i++){const d=Math.abs(dy*P[i][0]-dx*P[i][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>md){md=d;mi=i}}
- if(md>eps){const L=rdp(P.slice(0,mi+1),eps),Rr=rdp(P.slice(mi),eps);return L.slice(0,-1).concat(Rr)}return[a,b]}
-function inside(pt,L){let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function smoothLoop(l,sig){if(sig<=0)return l;const n=l.length,r=Math.ceil(sig*2.5),wts=[];let ws=0;for(let k=-r;k<=r;k++){const v=Math.exp(-k*k/(2*sig*sig));wts.push(v);ws+=v}
- const o=new Array(n);for(let i=0;i<n;i++){let x=0,y=0;for(let k=-r;k<=r;k++){const p=l[(i+k+n*4)%n],v=wts[k+r];x+=p[0]*v;y+=p[1]*v}o[i]=[x/ws,y/ws]}return o}
-const P={iso:+(Q.get('iso')||18),br:+(Q.get('br')||2),sig:+(Q.get('sig')||5),eps:+(Q.get('eps')||.35)};
-function logoGeometry(L,w,h){
- const F=boxBlur(boxBlur(L.V,L.W,L.H,P.br),L.W,L.H,P.br);
- let loops=trace(F,L.W,L.H,P.iso).filter(l=>Math.abs(area(l))>260).map(l=>{const sm=smoothLoop(l,l.length>60?P.sig:0);const q=rdp(sm.concat([sm[0]]),P.eps);q.pop();return q}).filter(l=>l.length>3);
- if(!loops.length)return null;
- const info=loops.map(l=>({l,a:Math.abs(area(l)),depth:0,parent:null}));
- info.forEach(o=>{info.forEach(p=>{if(p!==o&&p.a>o.a&&inside(o.l[0],p.l)){o.depth++;if(!o.parent||p.a<o.parent.a)o.parent=p}})});
- const toV=([x,y])=>new THREE.Vector2((x/L.W-.5)*w,-(y/L.H-.5)*h);
- const shapes=[];const map=new Map();
- info.filter(o=>o.depth%2===0).forEach(o=>{const sh=new THREE.Shape(o.l.map(toV));shapes.push(sh);map.set(o,sh)});
- info.filter(o=>o.depth%2===1&&o.parent&&map.has(o.parent)).forEach(o=>map.get(o.parent).holes.push(new THREE.Path(o.l.map(toV))));
- let g=new THREE.ExtrudeGeometry(shapes,{depth:.07,bevelEnabled:true,bevelThickness:.03,bevelSize:.0055,bevelSegments:5,curveSegments:1,steps:1});
- g=toCreasedNormals(g,Math.PI/3.2);g.computeBoundingBox();return g}
-Promise.all([logoReady,document.fonts.ready]).then(([L])=>{
- const h=3.0;let geo=null;
- if(L){try{geo=logoGeometry(L,h*L.W/L.H,h)}catch(e){console.warn('logo3d',e)}}
- if(geo){
-  const gold=new THREE.MeshPhysicalMaterial({color:0xf2c878,metalness:1,roughness:.2,clearcoat:.35,clearcoatRoughness:.12,envMapIntensity:1.35,specularIntensity:1});
-  logoMesh=new THREE.Mesh(geo,gold);logoMesh.position.set(0,.75,.09);logoMesh.castShadow=true;G.add(logoMesh);
- }else if(L){
-  const tex=new THREE.CanvasTexture(L.canvas);const nrm=normalFromAlpha(L.A,L.W,L.H);
-  const w=h*L.W/L.H;
-  const mat=new THREE.MeshPhysicalMaterial({color:0xd9b46a,metalness:1,roughness:.22,clearcoat:.6,clearcoatRoughness:.15,alphaMap:tex,transparent:true,alphaTest:.35,normalMap:nrm,normalScale:new THREE.Vector2(1.4,1.4),envMapIntensity:1.5,side:THREE.DoubleSide});
-  logoMesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);logoMesh.position.set(0,.75,.18);logoMesh.castShadow=true;
-  logoMesh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,alphaMap:tex,alphaTest:.35});
-  G.add(logoMesh);
- }
+// ---- monograma em 3D a partir do vetor ----
+function kbGeometry(h){const [VW,VH]=window.KB_VB,k=h/VH;
+ const ring=r=>{const pts=[];for(let i=0;i<r.length;i+=2)pts.push(new THREE.Vector2((r[i]-VW/2)*k,-(r[i+1]-VH/2)*k));return pts};
+ const R=window.KB_RINGS;const shape=new THREE.Shape(ring(R[0]));for(let i=1;i<R.length;i++)shape.holes.push(new THREE.Path(ring(R[i])));
+ let g=new THREE.ExtrudeGeometry(shape,{depth:.075,bevelEnabled:true,bevelThickness:.035,bevelSize:.008,bevelSegments:6,curveSegments:1,steps:1});
+ g=toCreasedNormals(g,Math.PI/3.2);
+ // faces da frente/verso ficam perfeitamente planas (evita marcas da triangulação)
+ const P=g.attributes.position.array,N=g.attributes.normal.array,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();
+ for(let i=0;i<P.length;i+=9){a.fromArray(P,i);b.fromArray(P,i+3);c.fromArray(P,i+6);n.subVectors(c,b).cross(a.clone().sub(b)).normalize();
+  if(Math.abs(n.z)>.9999){const z=Math.sign(n.z);for(let k=0;k<3;k++){N[i+k*3]=0;N[i+k*3+1]=0;N[i+k*3+2]=z}}}
+ g.attributes.normal.needsUpdate=true;return g}
+document.fonts.ready.then(()=>{
+ const h=3.0;
+ const gold=new THREE.MeshPhysicalMaterial({color:0xf2c878,metalness:1,roughness:.2,clearcoat:.35,clearcoatRoughness:.12,envMapIntensity:1.35});
+ logoMesh=new THREE.Mesh(kbGeometry(h),gold);logoMesh.position.set(0,.75,.09);logoMesh.castShadow=true;G.add(logoMesh);
  wm=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.51),new THREE.MeshBasicMaterial({map:wordmark(),transparent:true}));
  wm.position.set(0,-1.25,.06);wm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:wm.material.map,alphaTest:.4});G.add(wm);
  fit();
@@ -498,7 +433,7 @@ const hc=document.querySelector('.hcopy');
 function fit(){ // enquadra logo + letreiro entre o menu e o texto do hero
  const H=hero.clientHeight,top=Math.max(96,H*.12),bot=hc.offsetTop-Math.max(24,H*.05);const avail=Math.max(120,bot-top);
  const d=C.position.z-.1,vh=2*d*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),px2w=vh/H;
- const vw=vh*C.aspect;const content=3.75,sc=Math.min(1.25,avail*px2w/content,vw*.86/5.2);G.scale.setScalar(Q.has('big')?sc*2.6:sc);
+ const vw=vh*C.aspect;const content=3.75,sc=Math.min(1.25,avail*px2w/content,vw*.86/5.2);G.scale.setScalar(sc);
  const cy=(top+bot)/2;G.position.y=(H/2-cy)*px2w-(.375*sc)+.0;baseY=G.position.y}
 let baseY=0;
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
