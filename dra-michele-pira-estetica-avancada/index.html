@@ -2,83 +2,481 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dra. Michele Pira Estética Avançada | Estética e bem-estar</title>
-<meta name="description" content="Dra. Michele Pira Estética Avançada – Estética e bem-estar. R. Azevedo Soares, 1500 - Sl 03 - Tatuapé, São Paulo - SP. Fale conosco pelo WhatsApp (11) 99132-1082.">
+<title>Dra. Michele Pira | Estética Avançada e Saúde Integrativa no Tatuapé</title>
+<meta name="description" content="Dra. Michele Pira: estética avançada, rejuvenescimento, preenchimento labial, PDRN e exossomos, Protocolo MP Italiano Pescoço e saúde integrativa no Tatuapé, perto do metrô Carrão.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@200;300;400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#7a4b5d;--c2:#f6ede8;--c3:#c89b7b}
+:root{
+ --navy:#0a2399;    /* azul do "mp" */
+ --royal:#1d3fae;   /* "Estética - Saúde Integrativa" */
+ --deep:#08164f;
+ --cyan:#5fc3e4;    /* contorno azul-claro do símbolo */
+ --cyan-l:#e3f5fb;
+ --pink:#e2879c;    /* flor de lótus */
+ --pink-l:#fbecef;
+ --wood:#c89a6a;    /* ripado da recepção */
+ --gray:#4a4a4a;    /* "MICHELE PIRA" */
+ --mut:#6b7286;
+ --white:#ffffff;
+ --marble:#f6f6f4;
+ --line:rgba(10,35,153,.12);
+ --sans:'Montserrat',system-ui,sans-serif;
+ --body:'Open Sans',system-ui,sans-serif;
+ --script:'Allura',cursive;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;line-height:1.6;background:#fff}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:1.1rem;color:var(--c1);letter-spacing:.2px}
-.btn{display:inline-block;background:var(--c1);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.alt{background:var(--c3)}
-.hero{background:linear-gradient(135deg,var(--c2),#fff);padding:80px 0 70px}
-.hero .tag{display:inline-block;background:#fff;color:var(--c1);border:1px solid var(--c3);border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:600;margin-bottom:18px}
-.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;color:var(--c1);max-width:760px}
-.hero p{font-size:1.15rem;color:#444;max-width:640px;margin:18px 0 28px}
-.stars{margin-top:22px;font-size:.95rem;color:#555}
-.stars b{color:#e6a700;font-size:1.1rem}
-section{padding:64px 0}
-h2{font-size:1.8rem;color:var(--c1);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--c2);border-radius:16px;padding:24px;border-top:4px solid var(--c3)}
-.card h3{color:var(--c1);margin-bottom:8px;font-size:1.1rem}
-.why{background:var(--c1);color:#fff}
-.why h2{color:#fff}
-.why ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.why li{background:rgba(255,255,255,.1);border-radius:12px;padding:16px 18px;font-weight:600}
-.why li:before{content:"✓ ";color:var(--c3)}
-.contact .box{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-.contact iframe{width:100%;min-height:300px;border:0;border-radius:16px}
-.info{background:var(--c2);border-radius:16px;padding:28px}
-.info p{margin-bottom:12px}
-footer{background:#111;color:#aaa;text-align:center;padding:22px 0;font-size:.85rem}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--gray);background:var(--white);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.pbar{position:relative;z-index:60;background:var(--deep);color:#c9d3f2;font-size:12px;text-align:center;padding:7px 12px}.pbar a{color:#fff;text-decoration:underline}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.mp{display:inline-block;width:62px;height:37px}
+.mp svg{width:100%;height:100%;display:block}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,top .3s}
+header.s{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand b{font-family:var(--sans);font-weight:300;letter-spacing:.42em;font-size:13px;color:var(--gray)}
+.menu{display:flex;gap:30px}
+.menu a{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--navy);position:relative;padding:6px 0}
+.menu a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.menu a:hover:after,.menu a.on:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(95,195,228,.5) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,35,153,.25)}.btn:hover:before{transform:translateX(120%)}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:var(--navy)}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.sm{height:44px;padding:0 22px}
+
+/* hero: parede de mármore da recepção, ripado de madeira e o símbolo em acrílico */
+.hero{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:520px;background:var(--marble);overflow:hidden}
+#wall{position:absolute;inset:0;width:100%;height:100%}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:130px;z-index:2;background:linear-gradient(rgba(246,246,244,.92),rgba(246,246,244,0));pointer-events:none}
+.hero .fallbackwall{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#fff,var(--marble) 60%,#e8e8e6);display:flex;align-items:center;justify-content:flex-end;padding-right:12%}
+.hcopy{position:absolute;left:0;right:0;top:50%;transform:translateY(-42%);z-index:3;color:var(--deep);pointer-events:none}
+.hcopy .wrap>div{max-width:min(520px,44vw)}
+.hcopy *{pointer-events:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--royal)}
+.eyebrow:before{content:"";width:34px;height:2px;border-radius:2px;background:var(--cyan)}
+.hcopy h1{font-family:var(--sans);font-weight:300;font-size:clamp(2.1rem,min(4vw,8vh),3.9rem);line-height:1.08;margin-top:16px;letter-spacing:-.01em;color:var(--deep)}
+.hcopy h1 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45em;line-height:.6;color:var(--navy);letter-spacing:0}
+.hcopy p{font-size:16px;max-width:430px;margin-top:16px;color:var(--mut)}
+.hcopy .row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.scrollhint{position:absolute;left:34px;bottom:30px;z-index:3;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--navy);display:flex;gap:12px;align-items:center}
+.scrollhint:before{content:"";width:1px;height:46px;background:linear-gradient(var(--navy),transparent);animation:sh 2s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* passeio */
+.tour{position:relative;height:420vh;background:var(--deep)}
+.tour .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.tour figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.tour figure:first-child{clip-path:inset(0 0 0 0)}
+.tour figure img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) saturate(1.05) brightness(.55);transform:scale(1.2)}
+.tour .frame{position:absolute;right:max(24px,calc((100% - 1180px)/2));top:50%;height:min(76vh,calc(100vh - 190px),740px);aspect-ratio:3/4;transform:translateY(-42%);border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.6);border:2px solid rgba(95,195,228,.7)}
+.tour .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.tour figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,79,.7) 0%,rgba(8,22,79,.15) 60%,rgba(8,22,79,0) 100%);pointer-events:none}
+.tour .cap{position:absolute;left:0;right:0;bottom:13vh;z-index:3;color:#fff}
+.tour .cap .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.tour .cap h3{font-family:var(--sans);font-weight:300;font-size:clamp(2rem,4.4vw,4rem);line-height:1.08;max-width:min(600px,50vw)}
+.tour .cap h3 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.4em;line-height:.7;color:var(--cyan)}
+.tour .cap p{max-width:min(400px,48vw);font-size:15.5px;color:rgba(255,255,255,.86)}
+.tour .num{position:absolute;top:112px;left:0;right:0;z-index:3;color:#fff}
+.tour .num .wrap{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.tour .bar{display:flex;gap:8px}.tour .bar i{width:34px;height:2px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}.tour .bar i b{position:absolute;inset:0;background:var(--cyan);transform:scaleX(0);transform-origin:left}
+.caps{position:absolute;inset:0;z-index:3}
+.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
+.caps>div.on{opacity:1;transform:none;transition:opacity .7s .2s,transform .7s .2s}
+@media(max-width:900px){.tour .frame{inset:0;right:0;height:auto;aspect-ratio:auto;transform:none;border-radius:0;border:0;box-shadow:none}.tour .cap h3,.tour .cap p{max-width:none}.tour figure:after{background:linear-gradient(180deg,rgba(8,22,79,.15) 0%,rgba(8,22,79,0) 35%,rgba(8,22,79,.85) 100%);z-index:1}}
+
+section{position:relative;padding:130px 0}
+.label{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--royal)}
+.label:before{content:"";width:36px;height:2px;border-radius:2px;background:var(--cyan)}
+h2{font-family:var(--sans);font-weight:300;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.1;margin-top:18px;color:var(--deep);letter-spacing:-.01em}
+h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.4em;line-height:.7;color:var(--navy);letter-spacing:0}
+.lead{font-size:16.5px;color:var(--mut);max-width:560px;margin-top:22px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.arch{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(10,35,153,.35);border:2px solid var(--cyan)}
+.arch img{width:100%;height:118%;object-fit:cover;object-position:50% 20%}
+.arch .tag{position:absolute;left:22px;bottom:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:10px 18px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;color:var(--navy);background:var(--cyan-l)}
+.pills span.p{background:var(--pink-l)}
+.stats{display:flex;gap:46px;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--sans);font-weight:200;font-size:3.2rem;line-height:1;color:var(--navy)}
+.stats span{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+
+.trat{background:var(--marble)}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.tlist{margin-top:60px;border-top:1px solid var(--line)}
+.titem{display:grid;grid-template-columns:70px 1fr 1.1fr 56px;gap:30px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s}
+.titem:before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.titem:hover{padding-left:14px}.titem:hover:before{transform:scaleX(1)}
+.titem i{font-style:normal;font-family:var(--sans);font-weight:300;color:var(--cyan);font-size:1.2rem}
+.titem h4{font-family:var(--sans);font-weight:400;font-size:clamp(1.25rem,2vw,1.7rem);color:var(--deep);line-height:1.2}
+.titem p{color:var(--mut);font-size:15px}
+.titem .go{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);transition:.35s}
+.titem:hover .go{background:var(--navy);border-color:var(--navy);color:#fff;transform:rotate(-45deg)}
+
+/* destaque: mármore rosado das artes da clínica */
+.mpit{background:var(--pink-l);overflow:hidden}
+.mpit:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 20%,rgba(255,255,255,.8),transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(226,135,156,.18),transparent 55%);pointer-events:none}
+.mpit .grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.mpit ul{list-style:none;margin-top:30px}
+.mpit li{display:flex;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(226,135,156,.35);color:var(--deep)}
+.mpit li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(226,135,156,.2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair figure{border-radius:22px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 40px 70px -30px rgba(10,35,153,.35);background:#fff}
+.pair figure:nth-child(2){margin-top:60px}
+.pair img{width:100%;height:100%;object-fit:cover}
+.note{font-size:12.5px;color:var(--mut);margin-top:18px}
+.quote{font-family:var(--script);font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;margin-top:30px;color:var(--navy)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px}
+.step{padding-top:26px;border-top:1px solid var(--line);position:relative}
+.step:before{content:"";position:absolute;top:-1px;left:0;width:40px;height:2px;background:var(--cyan)}
+.step b{font-family:var(--sans);font-weight:200;font-size:2.8rem;color:var(--navy);line-height:1}
+.step h4{font-family:var(--sans);font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--deep);margin:18px 0 8px}
+.step p{color:var(--mut);font-size:15px}
+
+.rev{background:var(--navy);color:#fff}
+.rev h2{color:#fff}.rev h2 em{color:var(--cyan)}.rev .label{color:var(--cyan)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.q{border:1px solid rgba(95,195,228,.3);border-radius:22px;padding:34px;background:rgba(255,255,255,.04)}
+.q .st{color:var(--cyan);letter-spacing:.2em}
+.q p{font-family:var(--sans);font-weight:300;font-size:1.2rem;line-height:1.5;margin:18px 0}
+.q span{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gnote{margin-top:34px;display:flex;align-items:center;gap:16px;font-size:14.5px;color:rgba(255,255,255,.8)}
+.gnote b{font-family:var(--sans);font-size:2.6rem;font-weight:200;color:#fff}
+
+.fq{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--sans);font-weight:400;font-size:1.15rem;color:var(--deep)}
+summary::-webkit-details-marker{display:none}
+summary i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);position:relative;flex:none;transition:.3s}
+summary i:before,summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--navy);transform:translate(-50%,-50%)}
+summary i:after{transform:translate(-50%,-50%) rotate(90deg);transition:.3s}
+details[open] summary i{background:var(--navy);border-color:var(--navy)}details[open] summary i:before,details[open] summary i:after{background:#fff}details[open] summary i:after{transform:translate(-50%,-50%) rotate(0)}
+details p{color:var(--mut);margin-top:12px;max-width:600px}
+
+.cta{background:var(--marble);text-align:center;padding:140px 0 0;overflow:hidden}
+.cta .mp{width:240px;height:142px}
+.cta .wm{margin-top:20px;font-family:var(--sans);font-weight:300;letter-spacing:.5em;font-size:clamp(18px,2.4vw,26px);color:var(--gray);padding-left:.5em}
+.cta .wm2{font-family:var(--body);color:var(--royal);font-size:clamp(15px,1.8vw,20px);margin-top:4px}
+.cta h2{margin-top:44px}
+.cta .row{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.cbox{margin-top:90px;display:grid;grid-template-columns:1fr 1.3fr;background:var(--navy);border-radius:26px 26px 0 0;overflow:hidden;text-align:left;color:#fff}
+.cinfo{padding:50px}
+.cinfo h4{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-top:26px}
+.cinfo h4:first-child{margin-top:0}
+.cinfo p{font-size:16.5px;margin-top:6px}
+.cbox iframe{width:100%;height:100%;min-height:380px;border:0}
+footer{background:var(--deep);color:rgba(255,255,255,.7);font-size:13px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#fff}
-.float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none;font-size:28px}
-@media(max-width:720px){.contact .box{grid-template-columns:1fr}header .btn{padding:9px 14px;font-size:.85rem}}
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .3s,opacity .3s}
+.wa:hover{transform:scale(1.08)}
+.wa.hide{opacity:0;pointer-events:none;transform:scale(.6)}
+
+@media(max-width:1000px){
+ .menu{display:none}
+ .about,.mpit .grid,.fq,.cbox{grid-template-columns:1fr}
+ .about{gap:50px}
+ .titem{grid-template-columns:44px 1fr;gap:6px 16px}.titem p{grid-column:2}.titem .go{display:none}
+ .steps,.qgrid{grid-template-columns:1fr 1fr}
+ section{padding:96px 0}
+}
+@media(max-width:900px){
+ .hcopy{top:auto;bottom:5vh;transform:none;text-align:center}
+ .hcopy .wrap>div{max-width:none;margin:0 auto}
+ .hcopy .eyebrow:before{display:none}
+ .hcopy p{margin-left:auto;margin-right:auto}
+ .hcopy .row{justify-content:center}
+ .scrollhint{display:none}
+}
+@media(max-width:620px){
+ .steps,.qgrid{grid-template-columns:1fr}
+ .brand b{display:none}
+ .hcopy h1{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+ .hcopy p{display:none}
+ .eyebrow{font-size:10.5px;letter-spacing:.22em}
+ .hcopy .row .btn{width:calc(100% - 40px)}
+ .stats{gap:22px}.stats b{font-size:2.4rem}.stats span{letter-spacing:.1em;font-size:10px}
+ .cinfo{padding:34px 26px}
+ .pair figure:nth-child(2){margin-top:30px}
+}
 </style>
 </head>
 <body>
-<div style="background:#111;color:#fff;text-align:center;font-size:.8rem;padding:6px 10px">Prévia criada pela <a href="https://kloudbrasil.com" style="color:#fff">Kloud Agência Digital</a> para Dra. Michele Pira Estética Avançada · ainda não é o site oficial</div>
-<header><div class="wrap"><div class="logo">Dra. Michele Pira Estética Avançada</div><a class="btn" href="https://wa.me/5511991321082" target="_blank" rel="noopener">Agendar avaliação</a></div></header>
+<div class="pbar">Prévia criada pela <a href="https://kloudbrasil.com" target="_blank" rel="noopener">Kloud Agência Digital</a> para a Dra. Michele Pira · ainda não é o site oficial</div>
+<header id="hd"><div class="wrap nav">
+ <a class="brand" href="#inicio" aria-label="Michele Pira"><span class="mp"></span><b>MICHELE PIRA</b></a>
+ <nav class="menu"><a href="#espaco">O espaço</a><a href="#sobre">A Dra.</a><a href="#tratamentos">Tratamentos</a><a href="#resultados">Resultados</a><a href="#contato">Contato</a></nav>
+ <a class="btn sm" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar</a>
+</div></header>
 
-<div class="hero"><div class="wrap">
-<span class="tag">Estética e bem-estar</span>
-<h1>Cuide de você com quem entende de beleza e autoestima</h1>
-<p>Tratamentos faciais e corporais personalizados, em um ambiente acolhedor e com atendimento atencioso do início ao fim.</p>
-<a class="btn" href="https://wa.me/5511991321082" target="_blank" rel="noopener">Agendar avaliação pelo WhatsApp</a>
-<div class="stars"><b>★ 5,0</b> no Google, com 70 avaliações de clientes</div>
-</div></div>
+<main>
+<section class="hero" id="inicio" style="padding:0">
+ <canvas id="wall"></canvas>
+ <div class="hcopy"><div class="wrap"><div>
+  <div class="eyebrow rv">Estética avançada · Tatuapé</div>
+  <h1 class="rv d1">Rejuvenescer é <em>valorizar</em> a sua beleza natural.</h1>
+  <p class="rv d2">Envelhecimento cutâneo, estética regenerativa e saúde integrativa, com cada tratamento planejado depois da sua avaliação.</p>
+  <div class="row rv d2"><a class="btn" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a><a class="btn ghost" href="#tratamentos">Ver tratamentos</a></div>
+ </div></div></div>
+ <div class="scrollhint">Entre</div>
+</section>
 
-<section><div class="wrap">
-<h2>Nossos serviços</h2>
-<div class="grid"><div class="card"><h3>Limpeza de pele</h3><p>Pele renovada, limpa e hidratada, com protocolo adequado ao seu tipo de pele.</p></div><div class="card"><h3>Tratamentos faciais</h3><p>Rejuvenescimento, viço e uniformização do tom com técnicas atuais.</p></div><div class="card"><h3>Tratamentos corporais</h3><p>Drenagem, modelagem e protocolos para medidas e flacidez.</p></div><div class="card"><h3>Avaliação personalizada</h3><p>Entendemos seu objetivo e montamos o plano ideal para você.</p></div></div>
+<section class="tour" id="espaco" style="padding:0">
+ <div class="stage">
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QigDY4fnhDbkfO_REr4x3GSHSqGxoC1LPbJsuXT2tpnzugPoZuIEJJfaGXmrgL5jPFdzmgIfOaiGSgLAZr4BwyYvigK2yQu5DZmduBRxKIp8wDsIi9SVax-JxP7QK0ekM9wt7huFtlpgnl=w1200" style="object-position:50% 40%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QigDY4fnhDbkfO_REr4x3GSHSqGxoC1LPbJsuXT2tpnzugPoZuIEJJfaGXmrgL5jPFdzmgIfOaiGSgLAZr4BwyYvigK2yQu5DZmduBRxKIp8wDsIi9SVax-JxP7QK0ekM9wt7huFtlpgnl=w1600" alt="Recepção do Espaço Michele Pira" style="object-position:50% 35%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RTjiw5z4JYe0c2NEy02BemZHbWm9HgRiOBKIbKLstisL9qIYCInCuGejptuAeAMoWljBSuEVaxi89Gr2zd-2RMfsB-_YVsx6URyNyvcu6pnpdz1ex74p-etAstzo3gvE-IjxKy=w1200" style="object-position:50% 50%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RTjiw5z4JYe0c2NEy02BemZHbWm9HgRiOBKIbKLstisL9qIYCInCuGejptuAeAMoWljBSuEVaxi89Gr2zd-2RMfsB-_YVsx6URyNyvcu6pnpdz1ex74p-etAstzo3gvE-IjxKy=w1600" alt="Sala de procedimentos" style="object-position:50% 45%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEv6-CIGz5OgGJqQ786y61ErFv45Atuqy_e93lIMaMDhDJw2JuG1Ie9UEWXAyDWw7rdfZEmWmCNNKby9YRy3imldOfHXXcZZgXt4yymNkPynH-tSkyKuL5zZcebbnoEGzXzfYt=w1200" style="object-position:50% 50%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEv6-CIGz5OgGJqQ786y61ErFv45Atuqy_e93lIMaMDhDJw2JuG1Ie9UEWXAyDWw7rdfZEmWmCNNKby9YRy3imldOfHXXcZZgXt4yymNkPynH-tSkyKuL5zZcebbnoEGzXzfYt=w1600" alt="Sala de atendimento com parede azul" style="object-position:40% 55%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZkRRkgbod8qrZ-9qnrNbahtGdl112X5l_WuIeswhTJVgYzxa75Xlh0UO5DcpB7E337OEkV8O3KRZYllG-0BNh78eWEFzBiksOFnz374lUVdIev_JATllAdO0FT7lbsijcr30S=w1200" style="object-position:50% 50%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZkRRkgbod8qrZ-9qnrNbahtGdl112X5l_WuIeswhTJVgYzxa75Xlh0UO5DcpB7E337OEkV8O3KRZYllG-0BNh78eWEFzBiksOFnz374lUVdIev_JATllAdO0FT7lbsijcr30S=w1600" alt="Sala de tratamentos" style="object-position:50% 50%"></div></figure>
+  <div class="num"><div class="wrap"><span id="tn">01 / 04</span><span class="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span></div></div>
+  <div class="caps">
+   <div class="on"><div class="cap"><div class="wrap"><h3>Bem-vinda ao <em>Espaço</em> Michele Pira.</h3><p>Na Rua Azevedo Soares, 1500, sala 03, pertinho do metrô Carrão.</p></div></div></div>
+   <div><div class="cap"><div class="wrap"><h3>Técnica com <em>cuidado.</em></h3><p>Salas organizadas e preparadas para protocolos faciais, corporais e tecnologias.</p></div></div></div>
+   <div><div class="cap"><div class="wrap"><h3>Um tempo para <em>você.</em></h3><p>Ambiente tranquilo, para você relaxar enquanto cuidamos da sua pele.</p></div></div></div>
+   <div><div class="cap"><div class="wrap"><h3>Tudo pensado para o seu <em>bem-estar.</em></h3><p>Estética e saúde integrativa no mesmo lugar, com atenção a cada detalhe.</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="sobre"><div class="wrap about">
+ <div class="arch rv"><img data-par="0.1" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RMSCoHN2lzo8HJPKDNyHzegxCL6kGv120Wgx4aNWgArcpsYyCbdyhKmjHlqvZrVlqoY2nAKcSQn_D3h1Y8Y0YXXq_nAWU2e6xdwn3XT1dPhTICmwMxC8fyAxuwsr-Aj92U_cwxGic_6XsU=w1200" alt="Dra. Michele Pira"><span class="tag">Dra. Michele Pira</span></div>
+ <div>
+  <span class="label rv">A Dra.</span>
+  <h2 class="rv d1">Especialista em <em>envelhecimento</em> cutâneo.</h2>
+  <p class="lead rv d2">A Dra. Michele Pira une estética avançada, estética regenerativa e saúde integrativa. Cada tratamento é planejado individualmente, depois de uma avaliação profissional, considerando as necessidades e as características da sua pele.</p>
+  <div class="pills rv d2"><span>Estética regenerativa</span><span>Saúde integrativa</span><span class="p">Empresa de empreendedoras</span><span class="p">Cursos e mentorias</span></div>
+  <div class="stats rv d3"><div><b>5,0</b><span>Nota no Google</span></div><div><b>70</b><span>Avaliações</span></div><div><b>1</b><span>Protocolo exclusivo</span></div></div>
+ </div>
 </div></section>
 
-<section class="why"><div class="wrap">
-<h2>Por que escolher a gente</h2>
-<ul><li>Atendimento individual e sem pressa</li><li>Profissionais qualificados</li><li>Ambiente confortável e higienizado</li><li>Resultados que nossas clientes recomendam</li></ul>
+<section class="trat" id="tratamentos"><div class="wrap">
+ <div class="thead">
+  <div><span class="label rv">Tratamentos</span><h2 class="rv d1">Rosto, corpo e <em>bem-estar.</em></h2></div>
+  <p class="lead rv d2" style="margin:0">Protocolos individualizados, indicados depois da sua avaliação.</p>
+ </div>
+ <div class="tlist">
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>01</i><h4>Protocolo MP Italiano Pescoço</h4><p>Biorremodelação com tecnologia italiana para firmeza, hidratação e elasticidade do pescoço.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>02</i><h4>PDRN e exossomos</h4><p>Estética regenerativa para textura, viço e qualidade da pele.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>03</i><h4>Preenchimento labial</h4><p>Contorno, hidratação e volume na medida certa, com resultado natural.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>04</i><h4>Tchau, rugas!</h4><p>Suavização de linhas de expressão para um olhar mais descansado.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>05</i><h4>Xô, gordurinhas!</h4><p>Protocolos corporais para gordura localizada e contorno.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>06</i><h4>Limpeza de pele</h4><p>Pele limpa, renovada e preparada para os outros tratamentos.</p><span class="go">→</span></a>
+  <a class="titem rv" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><i>07</i><h4>Saúde integrativa</h4><p>Cuidado do corpo como um todo, incluindo a quiropraxia oriental Seitai.</p><span class="go">→</span></a>
+ </div>
 </div></section>
 
-<section class="contact"><div class="wrap">
-<h2>Onde estamos</h2>
-<div class="box">
-<div class="info">
-<p><b>Endereço</b><br>R. Azevedo Soares, 1500 - Sl 03 - Tatuapé, São Paulo - SP</p>
-<p><b>Telefone / WhatsApp</b><br>(11) 99132-1082</p>
-<p style="margin-top:20px"><a class="btn alt" href="https://wa.me/5511991321082" target="_blank" rel="noopener">Falar agora</a></p>
-</div>
-<iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=R.+Azevedo+Soares,+1500+-+Sl+03+-+Tatuapé,+São+Paulo+-+SP&output=embed"></iframe>
-</div>
+<section class="mpit" id="resultados"><div class="wrap grid">
+ <div>
+  <span class="label rv">Exclusivo · tecnologia italiana</span>
+  <h2 class="rv d1">Protocolo MP <em>Italiano</em> Pescoço</h2>
+  <p class="lead rv d2">Seu pescoço também merece um cuidado especial. O protocolo promove a biorremodelação cutânea para melhorar a qualidade, a hidratação, a elasticidade e a firmeza da pele.</p>
+  <ul class="rv d2"><li>Melhora da aparência da flacidez</li><li>Suavização de linhas finas e rugas</li><li>Textura e elasticidade da pele</li><li>Resultado natural, respeitando a sua beleza</li></ul>
+  <p class="quote rv d3">Rejuvenescer não é mudar quem você é.</p>
+  <div class="rv d3" style="margin-top:30px"><a class="btn" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero minha avaliação</a></div>
+ </div>
+ <div class="rv d1">
+  <div class="pair">
+   <figure><img data-par="0.04" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SVd5zBXByWzXvDD4c0FkFH2aQMW9jNZWO00UO3wo0EaYinltwOX5dK5yLz1NCkFsKjBjBUjizOkamCMW8r-HMayRADAy7bCx-XS_V6WMnzkJQyRRNOaqxBdNPUlbhsZZgouAo5bA1CJD0a=w900" alt="Antes e depois de preenchimento labial"></figure>
+   <figure><img data-par="0.04" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QmQB-f8Vj8C5GqAfT-rbo_Vdpnad_D-XnS7R2kgAymV7jD7Bwgj_pfM4ZoEL9yzVsoPXgeWkIjg62JiAqRDk_GAzUOxH5fYZzGDhIaJZs8LIClJa8YBUZYPX9fQtfn3pnFKOq7cLnvPdsq=w900" alt="Antes e depois de PDRN e exossomos"></figure>
+  </div>
+  <p class="note">Casos de pacientes da Dra. Michele Pira. Os resultados variam de pessoa para pessoa.</p>
+ </div>
 </div></section>
 
-<footer>© Dra. Michele Pira Estética Avançada · Site criado por <a href="https://kloudbrasil.com" target="_blank" rel="noopener">Kloud Agência Digital</a> · <a href="https://instagram.com/kloud.br" target="_blank" rel="noopener">@kloud.br</a></footer>
-<a class="float" href="https://wa.me/5511991321082" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<section id="como"><div class="wrap">
+ <span class="label rv">Como funciona</span>
+ <h2 class="rv d1">Do primeiro “oi” ao <em>resultado.</em></h2>
+ <div class="steps">
+  <div class="step rv"><b>01</b><h4>Chame no WhatsApp</h4><p>Conte o que te incomoda e o que você deseja melhorar.</p></div>
+  <div class="step rv d1"><b>02</b><h4>Avaliação</h4><p>A Dra. avalia sua pele e explica cada opção com clareza.</p></div>
+  <div class="step rv d2"><b>03</b><h4>Plano individual</h4><p>Você recebe um protocolo pensado para o seu objetivo e o seu momento.</p></div>
+  <div class="step rv d3"><b>04</b><h4>Acompanhamento</h4><p>Seguimos juntas, ajustando cada etapa até o resultado.</p></div>
+ </div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+ <span class="label rv">Avaliações</span>
+ <h2 class="rv d1">Quem conhece, <em>recomenda.</em></h2>
+ <div class="qgrid">
+  <div class="q rv"><div class="st">★★★★★</div><p>“Bons preços, muita qualidade e resultado superando expectativas.”</p><span>Paciente no Google</span></div>
+  <div class="q rv d1"><div class="st">★★★★★</div><p>“Parabéns pelo profissionalismo e carinho no trato com os pacientes.”</p><span>Paciente no Google</span></div>
+  <div class="q rv d2"><div class="st">★★★★★</div><p>“Recomendo muito a clínica dela e todos os tratamentos que ela aplica.”</p><span>Paciente no Google</span></div>
+ </div>
+ <div class="gnote rv"><b>5,0</b> nota média em 70 avaliações no Google</div>
+</div></section>
+
+<section id="duvidas"><div class="wrap fq">
+ <div><span class="label rv">Dúvidas</span><h2 class="rv d1">Perguntas <em>frequentes.</em></h2><p class="lead rv d2">Não achou sua resposta? Chama no WhatsApp.</p></div>
+ <div class="rv d1">
+  <details><summary>Como faço para agendar?<i></i></summary><p>É só chamar no WhatsApp. A equipe responde e encontra o melhor horário para a sua avaliação.</p></details>
+  <details><summary>Preciso de avaliação antes do tratamento?<i></i></summary><p>Sim. Cada tratamento é planejado individualmente, depois da avaliação profissional da sua pele.</p></details>
+  <details><summary>O que é o Protocolo MP Italiano Pescoço?<i></i></summary><p>Um tratamento personalizado que usa tecnologia italiana para promover a biorremodelação da pele do pescoço, melhorando firmeza, hidratação e elasticidade.</p></details>
+  <details><summary>Onde fica o espaço?<i></i></summary><p>Na Rua Azevedo Soares, 1500, sala 03, no Tatuapé, próximo ao metrô Carrão.</p></details>
+ </div>
+</div></section>
+
+<section class="cta" id="contato"><div class="wrap">
+ <span class="mp rv"></span>
+ <div class="wm rv">MICHELE PIRA</div>
+ <div class="wm2 rv">Estética - Saúde Integrativa</div>
+ <h2 class="rv d1">Pronta para <em>cuidar</em> de você?</h2>
+ <div class="row rv d2"><a class="btn" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+ <div class="cbox rv">
+  <div class="cinfo">
+   <h4>Endereço</h4><p>R. Azevedo Soares, 1500 · Sala 03<br>Tatuapé · São Paulo/SP<br>Próximo ao metrô Carrão</p>
+   <h4>WhatsApp</h4><p>(11) 99132-1082</p>
+   <h4>Atendimento</h4><p>Com hora marcada</p>
+  </div>
+  <iframe loading="lazy" src="https://www.google.com/maps?q=Dra.+Michele+Pira+-+Est%C3%A9tica+Avan%C3%A7ada+Tatuap%C3%A9,+R.+Azevedo+Soares,+1500&output=embed" title="Mapa"></iframe>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© Dra. Michele Pira · Estética Avançada e Saúde Integrativa no Tatuapé</span><span>Prévia desenvolvida por <a href="https://kloudbrasil.com" target="_blank" rel="noopener">Kloud Agência Digital</a></span></div></footer>
+<a class="wa" href="https://wa.me/5511991321082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.4z"/></svg></a>
+
+<script>
+const MP_VB=[16,53,758,449];
+const MP={"sil":"M398.0,502.1C384.9,501.6 364.7,499.8 359.3,498.5C356.8,497.9 353.2,497.2 348.4,496.3C346.5,496.0 344.9,495.6 344.7,495.5C344.5,495.4 343.5,495.1 342.3,494.9C341.1,494.6 337.2,493.6 333.5,492.5C328.8,491.2 326.3,490.7 324.8,490.7C322.7,490.7 321.6,490.4 314.3,487.8C305.7,484.9 287.8,476.6 282.6,473.2C281.5,472.6 280.6,472.0 280.5,472.0C280.3,472.0 276.8,469.8 274.3,468.1C271.2,466.0 267.7,463.1 264.6,460.0C263.3,458.7 258.9,455.2 255.0,452.2C244.3,444.2 240.9,441.3 232.5,432.8C227.6,427.9 223.4,423.2 220.1,419.0C219.1,417.8 218.1,416.5 217.7,416.2C216.7,414.9 213.2,410.4 212.2,409.0C211.6,408.3 210.7,407.1 210.2,406.4C209.7,405.7 208.4,404.0 207.5,402.5C206.5,401.0 205.1,398.9 204.3,397.8C202.5,395.2 195.2,383.0 194.0,380.7C193.5,379.7 191.7,376.1 190.0,372.7C188.3,369.3 186.4,365.1 185.6,363.2C184.9,361.4 183.7,358.5 183.0,356.8C180.6,351.0 178.7,345.6 176.3,337.5C175.7,335.7 175.2,333.7 175.0,333.2C174.8,332.6 174.3,330.6 173.8,328.7C173.3,326.7 172.8,324.6 172.6,323.9C172.4,323.2 171.8,322.1 171.2,321.4C170.6,320.7 169.9,319.8 169.7,319.4C167.2,314.6 165.0,294.6 165.0,275.8C165.0,270.6 164.9,268.7 164.6,268.4C164.4,268.2 160.9,267.6 156.8,267.0C152.8,266.4 149.0,265.8 148.5,265.7C148.0,265.5 146.2,265.2 144.7,265.0C142.1,264.7 135.3,263.7 120.6,261.5C117.5,261.1 112.9,260.5 110.4,260.3C107.9,260.1 105.8,259.9 105.7,259.8C105.4,259.6 93.9,258.7 87.3,258.3C76.4,257.7 69.2,258.0 59.7,259.4C50.5,260.7 43.3,264.1 41.6,268.0C41.0,269.2 40.8,270.6 40.6,274.8C40.3,282.5 39.7,284.3 36.4,287.4C33.9,289.8 31.3,290.7 27.0,290.7C23.8,290.7 21.9,290.1 20.9,288.9C19.5,287.1 17.7,283.6 17.0,281.3C16.3,279.1 16.2,278.2 16.2,273.3C16.2,267.1 16.8,264.2 18.8,259.5C20.8,254.7 22.7,252.0 26.6,248.3C34.6,240.4 47.7,235.6 65.5,234.0C71.4,233.4 93.2,233.7 99.3,234.5C101.8,234.8 105.8,235.2 108.2,235.5C119.0,236.7 133.8,238.7 137.7,239.5C142.6,240.4 161.2,242.9 166.1,243.2C169.8,243.5 170.2,243.3 170.5,241.4C170.7,240.7 171.4,237.0 172.2,233.2C173.6,226.7 174.1,224.8 175.7,220.0C176.0,219.0 176.4,217.6 176.5,217.0C176.7,215.9 180.0,205.8 180.7,204.2C180.8,203.8 181.4,202.5 181.9,201.2C187.4,186.8 195.7,170.2 203.0,159.3C204.1,157.6 205.0,156.2 205.0,156.1C205.0,155.9 206.8,153.4 209.3,150.0C210.1,149.0 211.6,146.9 212.8,145.3C214.7,142.6 221.2,134.7 225.2,130.0C231.6,122.6 244.3,110.8 252.3,104.9C260.7,98.7 261.9,97.7 265.5,94.3C269.9,90.1 272.8,87.9 279.1,84.0C287.8,78.5 307.1,69.5 316.7,66.5C317.7,66.2 319.6,65.6 320.9,65.1C322.7,64.5 323.6,64.3 324.8,64.5C325.9,64.7 327.0,64.5 329.0,63.9C332.1,63.0 331.9,63.1 337.2,61.7C339.2,61.2 342.3,60.3 344.0,59.9C346.7,59.2 352.7,57.9 359.2,56.7C363.5,55.9 367.2,55.3 370.7,55.0C372.8,54.8 375.8,54.5 377.5,54.3C386.6,53.4 391.9,53.2 406.3,53.2C416.0,53.2 423.9,53.3 427.3,53.6C434.1,54.1 443.2,55.2 447.0,55.8C448.6,56.1 450.9,56.5 452.2,56.7C453.4,56.9 455.6,57.2 456.8,57.5C458.1,57.8 460.7,58.3 462.7,58.7C464.6,59.1 467.7,59.7 469.5,60.2C471.3,60.6 473.9,61.2 475.2,61.5C483.1,63.2 484.1,63.5 486.7,65.6C487.5,66.3 489.0,67.4 490.0,68.1C491.0,68.7 492.4,69.7 493.0,70.2C493.7,70.8 496.0,72.1 498.3,73.2C505.8,76.6 511.1,79.4 516.3,82.5C521.7,85.6 524.0,87.6 525.7,90.3C527.3,93.0 529.0,94.1 532.0,94.5C533.0,94.6 534.2,94.9 534.6,95.2C535.7,95.7 538.8,98.1 541.7,100.6C542.9,101.6 544.9,103.2 546.1,104.3C555.5,112.1 557.3,113.6 560.3,116.7C566.4,122.8 572.3,129.4 575.9,134.3C576.6,135.3 577.6,136.6 578.1,137.2C579.4,138.7 583.0,143.7 583.8,145.0C584.2,145.6 585.2,147.2 586.1,148.5C587.1,149.8 588.0,151.2 588.3,151.7C588.8,152.6 589.7,153.9 593.1,159.3C594.0,160.7 595.7,163.5 596.8,165.5C598.0,167.5 599.3,169.9 599.9,170.8C600.9,172.6 605.0,181.1 605.0,181.6C605.0,181.7 605.8,184.1 606.8,186.8C607.9,189.6 609.1,193.3 609.7,195.0C610.3,196.7 611.1,199.3 611.5,200.7C612.0,202.0 612.3,203.5 612.3,203.9C612.3,204.2 612.5,204.7 612.7,204.9C613.0,205.2 614.0,209.6 614.7,213.5C615.2,216.7 615.1,220.2 614.3,221.6C613.7,222.7 613.7,223.2 613.9,226.4C614.1,230.4 613.8,231.7 612.3,233.2C611.4,234.0 611.0,234.2 609.1,234.3C606.2,234.4 605.0,233.7 603.8,231.3C602.7,229.1 601.2,226.9 599.7,225.3C598.0,223.5 595.2,218.8 594.0,215.7C593.4,214.1 592.7,212.4 592.5,211.8C592.3,211.3 591.6,209.6 590.9,208.2C589.6,205.0 585.7,197.6 583.2,193.5C582.2,191.8 581.0,189.8 580.5,189.0C579.0,186.6 570.3,173.6 568.7,171.5C568.4,171.1 568.0,170.5 567.8,170.1C559.3,157.3 553.4,150.0 543.5,140.2C536.2,132.8 529.4,127.0 523.9,123.3C522.0,122.1 521.9,122.0 519.7,122.2C516.1,122.5 512.8,121.3 506.5,117.2C505.0,116.2 502.3,114.5 500.5,113.4C498.7,112.3 496.2,110.8 495.0,110.1C493.8,109.3 492.0,108.3 491.0,107.7C490.0,107.2 487.1,105.6 484.5,104.3C474.8,99.1 463.2,94.2 452.7,90.9C446.6,89.0 436.2,86.3 433.4,86.0C432.3,85.8 430.2,85.5 428.9,85.2C427.6,84.9 423.3,84.4 419.5,83.9C413.4,83.3 410.8,83.2 400.0,83.2C390.8,83.2 386.3,83.4 382.8,83.8C380.3,84.1 377.0,84.4 375.5,84.5C374.0,84.6 372.1,84.8 371.2,85.0C370.2,85.2 368.8,85.4 367.8,85.5C366.9,85.6 364.5,86.0 362.5,86.4C360.5,86.7 357.3,87.3 355.5,87.7C349.0,88.9 341.5,90.6 338.7,91.5C337.8,91.8 335.3,92.5 333.0,93.2C327.9,94.7 316.7,98.9 310.7,101.7C294.4,109.0 279.2,118.8 265.0,131.0C256.4,138.4 243.3,152.6 236.7,161.7C233.3,166.3 227.0,176.0 225.0,179.7C224.2,181.0 223.3,182.7 222.9,183.3C222.5,184.0 221.5,185.9 220.6,187.7C219.7,189.4 218.8,191.0 218.7,191.2C218.5,191.3 218.0,192.5 217.5,193.7C217.0,194.9 215.9,197.3 215.1,199.0C214.3,200.7 212.8,204.3 211.8,206.8C210.8,209.4 209.8,211.8 209.7,212.2C209.3,213.1 208.2,216.4 207.2,219.7C206.8,221.2 205.8,224.5 205.1,226.8C203.7,231.4 203.6,231.9 202.0,239.1C200.9,244.4 200.8,245.5 201.5,245.8C201.8,245.9 207.9,246.0 215.1,246.0C232.7,246.0 243.3,245.2 255.8,242.9C264.1,241.5 269.6,239.8 278.8,236.2C286.0,233.4 287.0,233.0 290.6,232.6C295.6,231.9 299.9,232.9 302.0,235.2C303.2,236.5 304.7,240.3 304.7,242.1C304.7,243.5 304.0,248.0 303.4,250.7C303.2,251.5 303.0,252.6 303.0,253.1C303.0,253.9 303.1,254.0 303.5,253.7C303.8,253.4 304.0,253.1 304.0,253.0C304.0,252.9 304.9,251.4 306.0,249.8C307.1,248.2 308.3,246.5 308.6,246.0C311.3,241.8 314.1,237.6 314.4,237.5C314.5,237.4 315.3,236.3 316.1,235.1C317.6,232.8 319.6,230.2 322.8,226.3C329.5,218.3 331.1,216.5 334.2,213.5C338.0,209.7 341.9,206.7 345.2,204.8C348.0,203.3 352.7,202.0 355.6,202.0C360.6,202.0 366.1,204.9 369.2,209.1C372.7,213.8 374.4,222.0 373.7,231.2C372.9,241.1 372.4,244.2 369.5,257.8C368.2,264.1 368.2,264.3 368.7,264.3C368.9,264.3 371.8,261.6 375.1,258.2C379.4,253.9 382.1,251.5 384.5,249.8C392.6,244.2 400.3,243.2 407.2,246.8C410.9,248.7 414.6,254.0 416.2,259.8C416.9,262.5 417.2,271.6 416.7,275.3C416.3,277.9 416.0,279.4 414.5,286.5C414.2,287.8 413.6,290.5 413.2,292.5C412.5,295.7 411.0,301.6 409.5,306.9C408.9,308.8 408.9,310.3 409.3,310.3C409.7,310.3 412.3,307.6 414.5,304.9C416.1,303.0 416.3,302.3 419.5,292.7C421.4,287.1 424.6,277.6 426.7,271.7C428.7,265.7 430.6,260.0 430.9,259.0C431.2,258.0 431.6,256.8 431.8,256.3C432.1,255.9 432.8,253.8 433.5,251.7C434.2,249.6 435.3,246.3 435.9,244.5C436.5,242.7 437.6,239.4 438.3,237.3C439.0,235.2 440.1,232.0 440.8,230.3C441.4,228.6 442.4,225.6 443.0,223.7C443.6,221.7 444.3,219.6 444.5,219.0C444.8,218.4 445.4,216.6 446.0,215.0C448.0,209.7 449.5,207.7 452.8,205.8C456.3,203.9 462.4,204.4 466.5,207.0C467.7,207.8 468.2,208.5 469.3,210.6C469.9,212.0 470.7,213.2 470.9,213.2C471.1,213.3 472.5,212.2 474.0,210.9C475.9,209.1 477.7,207.9 479.7,206.8C485.1,204.1 487.7,203.2 492.8,202.5C500.3,201.3 506.5,202.6 512.7,206.6C516.8,209.2 519.9,212.7 522.9,218.2C523.6,219.5 525.7,225.3 526.0,226.9C526.2,227.8 526.5,229.3 526.7,230.3C526.9,231.5 527.0,234.7 526.9,239.2C526.7,248.0 525.9,252.9 523.3,260.3C522.9,261.2 522.7,262.1 522.7,262.2C522.7,262.6 523.8,263.3 524.4,263.2C524.8,263.1 526.8,262.7 528.8,262.2C538.1,260.1 544.8,259.2 556.5,258.3C566.1,257.6 582.1,257.4 589.7,258.0C592.1,258.2 596.5,258.5 599.3,258.7C608.6,259.3 619.6,260.5 633.2,262.5C643.9,264.1 648.8,264.7 651.2,265.0C652.6,265.2 654.6,265.5 655.5,265.7C658.7,266.3 678.7,268.7 687.0,269.5C690.0,269.8 694.5,270.2 697.0,270.5C703.5,271.2 722.6,271.2 727.2,270.5C731.9,269.8 735.1,269.1 737.9,268.2C743.9,266.2 748.3,262.8 749.1,259.6C749.2,259.0 749.5,256.0 749.6,252.8C749.9,247.5 749.9,247.0 750.9,245.0C752.8,240.8 756.0,238.7 760.5,238.4C763.2,238.2 766.4,238.8 767.0,239.6C767.2,239.8 767.6,240.0 767.8,240.0C768.4,240.0 770.9,242.6 771.8,244.1C774.0,247.8 774.6,254.2 773.4,260.7C771.8,268.9 771.3,270.4 768.1,275.2C763.9,281.6 756.4,287.0 747.9,290.0C738.4,293.2 728.6,294.6 714.3,294.6C696.5,294.7 681.6,293.6 656.2,290.3C654.9,290.2 652.8,289.9 651.5,289.8C649.3,289.6 642.2,288.7 631.7,287.3C629.0,287.0 625.3,286.5 623.5,286.3C621.7,286.1 619.0,285.8 617.5,285.7C611.9,285.0 598.3,283.6 591.2,283.0C577.6,281.9 561.9,281.8 553.2,282.7C546.0,283.4 534.8,285.7 525.8,288.2C522.7,289.0 519.3,289.9 518.3,290.2C517.3,290.5 515.5,291.1 514.3,291.5C513.1,291.9 511.6,292.4 511.0,292.7C507.5,293.9 505.7,295.0 503.6,297.6C502.4,299.0 500.8,301.0 500.1,302.0C499.4,303.0 498.4,304.4 497.8,305.1C497.3,305.8 496.1,307.3 495.2,308.4C490.8,314.1 485.1,319.4 479.5,323.1C476.1,325.3 474.2,326.2 470.7,327.1C462.0,329.6 454.1,326.9 449.5,319.9C448.3,318.0 446.7,313.3 446.7,311.6C446.7,310.1 446.2,309.5 445.7,310.1C445.3,310.6 444.3,312.9 442.7,317.0C440.9,321.5 438.1,328.4 437.0,331.2C436.5,332.4 435.4,335.3 434.5,337.5C433.7,339.7 432.6,342.6 432.0,344.0C431.5,345.3 430.6,347.4 430.2,348.6C429.8,349.8 428.2,353.8 426.8,357.5C424.2,364.5 421.6,371.8 420.4,375.9C420.0,377.2 419.1,379.4 418.4,380.9C416.8,384.0 414.4,390.1 413.0,394.2C411.8,398.0 410.3,401.7 410.0,402.1C409.8,402.3 409.7,402.8 409.7,403.2C409.7,403.6 409.4,404.5 409.1,405.2C408.8,405.9 408.5,406.9 408.3,407.5C408.0,408.8 405.6,415.0 404.6,417.4C402.2,422.7 395.4,426.0 389.6,424.7C387.2,424.1 383.4,422.2 382.3,421.1C380.8,419.6 379.9,415.6 380.1,412.1C380.4,408.0 382.2,401.8 385.2,394.0C385.8,392.3 387.0,389.2 387.7,387.2C391.1,377.1 392.0,374.4 392.3,373.8C392.4,373.5 393.0,371.9 393.5,370.3C394.0,368.8 394.6,367.1 394.8,366.5C396.1,363.5 398.1,356.7 397.9,356.2C397.7,355.6 397.4,355.6 394.9,355.8C388.1,356.3 382.7,352.9 380.0,346.4C379.0,344.0 378.0,338.5 378.0,335.4C378.0,330.4 379.2,323.1 381.2,315.2C381.7,313.3 382.4,310.6 382.7,309.2C383.1,307.7 383.8,305.0 384.4,303.2C384.9,301.3 385.5,299.1 385.7,298.2C385.9,297.2 386.5,294.6 387.2,292.3C389.3,284.3 389.8,281.8 388.9,282.1C388.5,282.2 384.7,286.8 382.6,289.7C381.9,290.7 380.8,292.2 380.2,293.0C379.5,293.8 378.5,295.3 377.9,296.2C377.3,297.2 375.5,299.9 374.0,302.2C372.4,304.6 370.5,307.5 369.7,308.7C369.0,309.9 367.3,312.6 365.9,314.7C364.6,316.8 361.8,321.2 359.9,324.5C357.9,327.8 355.9,331.1 355.4,331.8C353.7,334.3 350.3,338.4 349.3,339.2C345.1,342.2 344.3,342.6 342.2,343.0C339.5,343.5 337.2,343.2 334.9,342.1C330.6,340.1 328.0,335.8 327.3,329.7C326.8,325.8 328.1,316.2 330.3,307.0C333.3,294.9 336.4,282.6 336.5,282.3C336.7,282.1 336.9,281.3 337.0,280.7C337.4,278.9 338.9,272.7 339.5,270.8C339.8,269.9 340.2,268.3 340.5,267.2C341.5,263.1 343.4,255.4 344.2,251.8C344.7,249.8 345.3,247.3 345.5,246.3C346.1,243.9 346.5,240.5 346.2,239.8C346.0,239.3 345.8,239.4 344.8,240.4C343.5,241.6 339.2,247.0 338.2,248.8C337.8,249.4 337.2,250.2 336.9,250.6C336.2,251.4 331.8,258.1 327.7,264.5C325.8,267.4 323.8,270.4 323.3,271.2C322.5,272.4 320.7,275.4 317.0,281.5C316.1,283.0 314.7,285.1 314.0,286.3C312.7,288.4 305.0,301.3 302.0,306.5C301.3,307.8 299.1,311.6 297.2,315.0C295.3,318.4 293.2,322.1 292.5,323.3C291.8,324.5 288.5,330.9 285.2,337.5C281.7,344.3 278.4,350.4 277.6,351.6C274.8,355.1 272.6,356.7 268.2,358.2C265.9,358.9 265.1,359.0 263.3,358.9C259.1,358.5 254.9,356.2 252.9,353.3C250.9,350.3 249.7,345.3 249.7,340.1C249.7,337.6 250.8,329.5 251.7,325.5C253.3,318.7 258.6,302.0 261.8,293.7C262.4,292.1 263.4,289.6 264.0,288.0C264.6,286.4 265.5,284.0 266.1,282.7C266.6,281.3 267.6,278.7 268.2,277.0C268.8,275.3 270.1,271.9 271.0,269.5C271.9,267.1 272.7,265.0 272.7,264.8C272.7,264.1 271.8,264.1 268.0,265.1C260.2,267.0 253.9,268.1 243.3,269.3C236.8,270.1 222.9,270.7 211.1,270.8C201.4,270.8 198.2,271.0 197.9,271.3C197.6,271.6 197.5,273.2 197.5,277.1C197.5,289.3 199.4,304.7 202.5,318.2C202.7,319.3 203.2,321.3 203.5,322.7C204.5,327.0 208.6,340.3 210.6,345.3C213.3,352.2 214.4,354.9 214.7,355.2C214.8,355.4 215.2,356.3 215.6,357.2C217.4,361.7 223.7,373.8 227.3,379.3C228.0,380.5 229.3,382.5 230.1,383.8C231.7,386.5 232.3,387.3 233.1,388.4C233.4,388.8 235.1,391.1 236.9,393.5C249.2,410.2 264.6,425.2 280.5,436.2C286.1,440.1 294.4,445.3 294.8,445.3C295.0,445.3 295.4,445.5 295.6,445.8C296.4,446.4 307.8,452.3 311.8,454.1C319.5,457.5 334.5,462.7 341.7,464.5C347.7,465.9 349.7,466.3 352.2,466.8C353.6,467.1 356.0,467.5 357.3,467.8C360.2,468.5 364.7,469.2 368.5,469.7C370.0,469.9 372.7,470.2 374.7,470.5C378.6,471.1 384.2,471.5 393.8,472.0C405.6,472.6 421.7,471.4 433.5,469.1C441.1,467.6 452.7,464.5 458.3,462.3C459.9,461.8 462.0,461.0 463.0,460.7C464.0,460.3 466.8,459.2 469.2,458.2C471.6,457.1 474.5,455.8 475.7,455.3C478.6,454.1 490.4,447.9 492.6,446.5C493.6,445.8 494.4,445.3 494.5,445.3C494.8,445.3 501.4,441.2 504.2,439.3C505.0,438.8 505.7,438.3 505.8,438.3C505.9,438.3 506.9,437.7 508.0,437.0C509.2,436.2 511.2,435.1 512.6,434.4C514.9,433.4 515.6,433.2 518.8,433.0C522.3,432.8 522.6,432.8 524.1,431.7C525.0,431.0 526.1,430.3 526.5,430.0C530.3,427.3 536.1,422.3 542.5,416.0C547.6,411.0 548.5,410.0 552.5,405.5C553.9,403.8 555.3,402.3 555.6,402.0C556.8,400.6 561.2,394.6 562.1,393.2C562.7,392.3 563.6,390.8 564.2,390.0C565.4,388.4 565.7,387.1 564.9,386.9C556.9,384.6 552.7,382.4 547.5,378.0C545.0,375.9 543.9,374.0 543.9,371.7C543.8,369.3 544.8,367.5 547.5,365.1C549.7,363.1 549.7,363.0 548.1,359.7C547.0,357.5 546.7,354.3 547.4,352.7C548.1,351.2 549.3,350.0 550.8,349.5C551.3,349.3 552.6,348.8 553.6,348.4C554.6,348.0 555.6,347.5 555.8,347.2C556.1,346.9 556.2,345.1 556.3,342.9C556.3,338.7 556.6,337.6 558.2,336.4C559.4,335.4 562.1,334.9 565.1,335.1C567.7,335.3 568.7,335.0 568.7,333.9C568.7,333.7 568.9,333.1 569.2,332.6C569.4,332.0 569.8,331.1 570.0,330.4C570.2,329.7 570.9,328.5 571.7,327.8C573.8,325.5 576.4,325.4 581.1,327.5C584.1,328.9 584.0,328.9 586.7,326.1C591.0,321.6 594.3,321.7 598.8,326.3C599.9,327.4 601.0,328.3 601.3,328.3C601.5,328.3 602.7,327.9 603.9,327.3C606.2,326.2 609.4,325.7 611.1,326.1C611.5,326.2 612.3,326.7 612.8,327.2C613.8,328.2 616.0,332.5 616.0,333.5C616.0,333.8 616.3,334.3 616.7,334.7C617.3,335.3 617.6,335.4 619.3,335.2C620.4,335.0 622.3,335.0 623.5,335.2C625.3,335.4 626.0,335.6 626.9,336.4C628.6,338.0 628.8,338.5 629.0,343.0C629.2,347.7 628.8,347.2 633.2,348.8C635.8,349.9 636.5,350.4 637.4,352.1C638.5,354.2 638.0,358.0 636.3,360.8C635.5,362.2 635.5,363.2 636.4,364.0C640.7,368.1 641.5,369.4 641.2,372.1C640.4,377.5 632.1,383.6 621.7,386.4C619.3,387.0 618.0,387.1 613.5,387.1C608.2,387.1 607.2,387.0 603.0,385.8C599.6,384.9 599.4,385.1 597.1,389.2C596.1,391.1 594.8,393.4 594.2,394.3C593.6,395.2 592.2,397.4 591.0,399.3C589.8,401.2 587.9,404.1 586.7,405.8C585.6,407.5 584.3,409.5 583.7,410.3C583.2,411.1 582.1,412.7 581.2,413.9C579.3,416.4 578.3,417.8 577.4,419.1C576.7,420.1 574.0,423.4 569.5,428.5C564.4,434.4 558.2,440.7 554.2,444.1C552.0,446.0 549.5,448.1 548.7,448.8C547.8,449.6 545.9,451.1 544.5,452.2C543.1,453.3 542.0,454.3 542.0,454.4C542.0,454.5 541.6,454.9 541.1,455.1C540.6,455.4 539.2,456.5 538.0,457.5C534.9,460.2 534.6,460.4 532.1,460.7C529.2,461.0 527.3,462.1 526.1,464.2C524.0,467.8 521.2,470.1 514.5,473.8C511.1,475.6 507.4,477.6 506.7,478.0C504.6,479.1 494.2,484.0 494.0,484.0C493.9,484.0 493.5,484.3 493.1,484.7C492.8,485.1 491.6,486.0 490.5,486.8C489.4,487.5 487.8,488.7 487.0,489.3C486.2,490.0 485.1,490.8 484.5,491.1C483.1,491.8 479.3,492.9 476.7,493.3C475.5,493.6 473.5,494.0 472.3,494.3C469.9,495.0 465.0,496.0 460.5,496.9C458.8,497.2 456.0,497.7 454.2,498.0C439.8,500.7 426.4,502.0 410.8,502.1C405.5,502.2 399.7,502.2 398.0,502.1ZM459.4,282.5C465.7,277.3 472.9,274.8 484.3,273.7C486.4,273.5 488.4,273.2 488.7,273.0C489.8,272.4 494.4,263.7 497.7,255.9C501.2,247.4 502.7,236.5 501.0,231.4C500.0,228.5 499.2,227.9 496.2,228.1C492.5,228.3 489.4,230.1 484.3,234.9C479.5,239.4 473.4,247.6 470.7,253.0C470.4,253.6 469.3,255.7 468.3,257.7C467.2,259.6 466.0,262.2 465.4,263.5C464.9,264.8 463.6,267.6 462.6,269.8C459.7,276.0 457.1,282.1 456.9,283.1C456.6,284.4 457.3,284.3 459.4,282.5Z","navy":"M391.8,496.3C389.3,496.2 385.7,496.0 384.0,495.9C377.4,495.5 369.7,494.7 361.7,493.4C354.0,492.1 350.2,491.3 343.0,489.3C341.1,488.8 338.2,488.1 336.7,487.7C335.1,487.3 332.9,486.7 331.7,486.3C330.6,486.0 329.5,485.7 329.3,485.7C329.1,485.7 328.0,485.3 326.8,484.8C324.9,484.0 324.5,484.0 323.8,484.4C322.8,484.9 321.4,484.6 315.5,482.4C302.6,477.6 289.4,471.2 281.5,466.2C275.3,462.2 273.8,461.0 269.2,456.7C267.2,454.9 262.2,450.8 258.2,447.8C246.7,439.1 241.4,434.4 232.9,425.3C230.4,422.7 229.7,421.9 226.5,418.2C225.5,416.9 223.8,414.9 222.8,413.8C217.7,407.9 206.5,391.9 203.3,386.0C202.7,384.8 201.8,383.2 201.3,382.5C200.8,381.8 199.9,380.0 199.2,378.7C198.5,377.3 197.8,375.9 197.5,375.7C197.3,375.4 196.7,374.3 196.2,373.2C195.7,372.1 194.7,370.0 194.0,368.5C191.1,362.3 189.7,359.3 189.7,359.0C189.7,358.9 189.2,357.7 188.7,356.5C187.0,352.4 186.1,349.9 185.2,347.0C184.7,345.4 184.0,343.5 183.6,342.7C183.3,342.0 182.9,340.8 182.7,340.1C182.5,339.4 182.1,337.8 181.7,336.5C178.4,325.0 176.8,318.2 175.2,308.3C174.9,307.0 174.6,305.4 174.4,304.9C174.2,304.4 174.0,303.3 174.0,302.5C174.0,301.0 173.6,300.3 173.2,301.2C173.1,301.5 173.2,304.3 173.5,307.5C174.0,312.6 174.0,314.8 173.5,314.3C173.2,314.0 172.0,304.9 171.4,298.7C171.0,293.6 170.8,288.1 170.8,277.7L170.7,263.5L169.3,263.3C168.5,263.1 166.3,262.8 164.3,262.5C157.3,261.5 156.1,261.3 153.7,260.8C152.3,260.6 150.1,260.3 148.8,260.2C147.5,260.1 145.4,259.8 144.0,259.5C142.6,259.3 140.2,258.9 138.5,258.7C135.7,258.4 131.3,257.7 124.2,256.5C121.2,256.0 112.7,254.9 106.3,254.3C104.6,254.2 100.8,253.8 97.8,253.5C90.7,252.7 70.7,252.4 65.6,253.0C56.0,254.0 50.6,255.3 44.9,258.2C42.8,259.2 40.7,260.4 40.1,261.0C38.8,262.2 36.3,265.5 36.3,265.9C36.3,266.1 36.0,267.2 35.7,268.3C35.1,270.0 35.0,271.3 35.0,274.7C35.0,279.5 34.5,281.5 33.1,283.1C31.8,284.5 30.7,284.9 28.2,285.2C26.5,285.4 25.8,285.3 25.2,284.9C24.0,284.1 22.8,281.7 21.8,278.2C20.9,274.9 20.8,272.3 21.4,270.8C21.6,270.3 21.9,268.7 22.2,267.3C23.5,259.7 28.1,252.9 34.9,248.6C36.1,247.8 39.0,246.3 41.2,245.3C46.7,242.8 50.8,241.6 58.0,240.5C59.9,240.2 62.6,239.8 63.8,239.6C67.0,239.0 90.3,239.0 94.8,239.6C96.7,239.8 100.0,240.1 102.2,240.3C110.0,241.0 123.8,242.8 132.3,244.3C137.0,245.1 139.8,245.5 145.5,246.2C147.9,246.4 151.2,246.9 152.8,247.2C154.5,247.4 157.6,247.8 159.7,248.0C161.9,248.2 164.0,248.5 164.5,248.7C165.0,248.8 166.0,249.0 166.7,249.0C167.5,249.0 169.4,249.2 171.0,249.4C174.5,249.8 175.0,249.6 175.0,247.7C175.0,247.0 175.2,245.8 175.4,245.0C175.6,244.2 175.9,242.8 176.0,241.8C177.4,233.8 180.6,221.1 183.1,214.0C183.6,212.6 184.2,210.8 184.5,210.0C185.2,207.6 186.5,204.0 187.7,201.3C188.2,200.0 189.0,198.1 189.3,197.2C189.9,195.5 194.3,185.8 195.8,183.0C199.4,175.9 203.6,168.5 206.1,164.6C207.1,163.2 208.7,160.7 209.7,159.1C213.5,153.3 217.8,147.5 223.3,140.7C231.1,131.0 246.5,115.8 253.0,111.3C259.3,106.9 264.1,103.0 269.5,98.1C275.7,92.3 283.2,87.4 294.3,81.9C302.8,77.7 310.7,74.4 319.8,71.2C322.1,70.3 322.5,70.3 323.5,70.6C324.6,71.0 325.1,70.9 328.4,69.9C330.5,69.3 333.4,68.4 334.8,68.0C336.3,67.6 338.5,67.0 339.7,66.6C340.9,66.2 342.5,65.8 343.3,65.7C344.2,65.5 346.6,64.9 348.8,64.3C353.1,63.2 362.3,61.5 366.2,61.2C367.4,61.1 369.7,60.8 371.2,60.5C372.6,60.3 376.1,59.9 378.8,59.7C381.6,59.5 386.5,59.1 389.7,58.8C396.4,58.3 418.8,58.1 423.3,58.7C424.9,58.8 428.6,59.2 431.7,59.5C434.7,59.8 438.6,60.2 440.3,60.5C442.1,60.8 445.7,61.3 448.3,61.7C451.0,62.1 454.1,62.5 455.3,62.7C456.5,62.9 458.5,63.2 459.7,63.5C460.9,63.8 464.3,64.6 467.3,65.3C470.4,66.0 474.5,67.0 476.5,67.4C480.4,68.1 481.3,68.5 484.6,70.8C487.4,72.7 487.4,72.8 485.8,72.5C483.4,72.0 479.8,71.8 479.4,72.0C478.8,72.3 479.6,72.8 484.8,75.5C486.8,76.5 489.1,77.8 489.8,78.3C490.6,78.8 492.1,79.6 493.2,80.2C497.4,82.4 504.1,86.1 507.3,87.9C508.2,88.5 509.4,89.1 509.9,89.2C510.7,89.4 510.7,89.4 510.4,88.8C509.6,87.3 506.9,85.5 499.2,81.2C494.4,78.5 492.4,77.0 493.4,77.0C493.9,77.0 498.3,78.9 500.8,80.2C501.4,80.5 503.9,81.8 506.3,83.1C508.8,84.4 511.6,85.9 512.5,86.5C513.4,87.1 515.0,88.1 516.1,88.7C518.9,90.4 521.0,92.2 521.0,93.2C521.0,94.1 523.6,96.8 525.7,98.2C526.5,98.7 528.0,99.8 529.1,100.6C531.0,102.0 532.0,102.2 532.0,101.2C532.0,100.6 533.5,100.5 533.9,101.1C534.2,101.5 539.5,106.0 541.8,107.8C542.5,108.4 543.7,109.4 544.5,110.0C545.2,110.7 546.2,111.4 546.5,111.7C547.8,112.6 553.9,117.9 556.3,120.3C557.5,121.5 565.6,130.4 567.0,132.0C569.9,135.4 574.2,140.9 576.1,143.7C581.1,150.7 584.0,155.0 584.0,155.1C584.0,155.2 584.5,156.1 585.2,157.0C587.5,160.2 596.3,175.4 596.8,177.0C597.0,177.5 597.6,178.8 598.2,179.9C599.3,181.9 600.1,183.8 601.2,187.2C601.4,187.9 602.1,189.8 602.6,191.3C605.1,198.0 608.4,209.2 609.2,213.6C609.9,217.6 609.6,218.0 607.6,216.2C605.9,214.5 605.3,213.1 605.0,210.2C604.7,207.6 604.2,206.8 603.5,207.8C602.6,209.1 603.2,213.3 604.9,216.4C605.9,218.4 609.0,226.4 609.0,227.0C609.0,227.4 608.8,227.7 608.3,227.7C608.0,227.7 607.7,227.5 607.7,227.3C607.7,226.8 605.2,223.3 603.1,220.6C602.1,219.4 601.3,218.3 601.3,218.1C601.3,217.9 601.1,217.4 600.7,217.0C600.4,216.5 600.0,215.8 599.8,215.3C599.7,214.9 599.3,213.8 598.8,212.8C598.4,211.9 597.5,209.5 596.7,207.5C595.9,205.5 594.6,202.8 593.9,201.6C593.2,200.3 592.7,199.2 592.7,199.1C592.7,199.0 591.9,197.6 590.9,195.9C589.9,194.2 588.7,192.2 588.3,191.3C586.6,188.2 580.1,178.2 569.9,163.5C561.5,151.3 555.1,143.6 546.3,135.2C540.6,129.7 535.7,125.3 531.6,122.0C527.6,119.0 524.8,117.2 522.9,116.5C521.8,116.1 521.4,116.1 520.0,116.5C518.9,116.8 518.0,116.9 517.3,116.7C515.5,116.1 511.9,114.3 509.0,112.3C503.8,108.8 497.2,104.9 490.2,101.1C486.2,98.9 476.6,94.0 475.2,93.5C474.6,93.3 472.3,92.3 470.0,91.3C467.7,90.4 465.2,89.4 464.3,89.2C463.5,88.9 461.6,88.2 460.2,87.7C452.4,84.6 436.8,80.6 429.0,79.7C427.4,79.5 424.7,79.1 422.8,78.8C419.6,78.3 413.8,77.9 403.4,77.5C398.7,77.2 394.4,77.4 382.5,78.4C378.2,78.7 377.4,78.8 369.7,79.8C363.8,80.5 357.0,81.7 355.2,82.2C354.2,82.5 352.7,82.9 351.7,83.0C347.2,83.6 340.8,85.0 336.7,86.4C334.9,87.0 333.1,87.5 332.5,87.7C330.5,88.2 326.1,89.6 323.5,90.6C315.8,93.4 314.1,94.1 308.9,96.5C302.6,99.3 298.0,101.7 291.9,105.2C289.6,106.6 287.6,107.7 287.6,107.7C287.5,107.7 286.0,108.6 284.3,109.8C282.5,110.9 280.9,112.0 280.6,112.2C266.5,121.5 251.5,135.0 239.3,149.5C237.3,151.8 231.6,159.3 230.1,161.4C229.3,162.6 228.0,164.5 227.1,165.8C225.2,168.6 221.5,174.5 220.9,175.7C220.7,176.1 220.1,177.1 219.6,177.8C218.3,179.9 212.5,190.9 210.9,194.7C209.3,198.2 209.1,198.7 208.2,201.2C207.7,202.5 207.1,203.9 206.8,204.4C206.6,205.0 206.3,205.6 206.3,205.8C206.3,206.0 206.1,206.5 205.9,207.0C205.7,207.5 205.2,208.6 204.9,209.5C204.5,210.4 204.1,211.5 204.0,211.8C203.0,213.8 200.0,224.4 198.0,232.5C197.8,233.2 197.2,235.6 196.7,237.7C196.1,239.8 195.5,242.8 195.3,244.3C195.1,245.9 194.8,247.9 194.6,248.8C194.4,249.9 194.4,250.5 194.6,250.7C195.1,251.3 211.6,251.7 221.2,251.5C236.4,251.1 253.7,249.6 255.9,248.4C256.3,248.2 257.1,248.0 257.7,248.0C258.9,248.0 264.5,246.8 268.7,245.6C271.5,244.8 277.1,242.7 282.3,240.6C290.4,237.2 296.0,236.8 298.2,239.4C299.0,240.4 299.1,240.6 298.9,243.5C298.8,246.5 298.0,249.6 295.9,256.3C295.4,258.1 294.7,260.5 294.3,261.7C293.3,265.4 289.2,276.7 287.7,279.7C285.3,284.8 283.0,290.8 280.3,298.8C279.4,301.8 278.3,305.1 277.8,306.2C276.8,308.8 275.3,313.8 275.3,314.5C275.3,315.2 275.8,315.1 276.4,314.2C276.7,313.8 278.2,311.1 279.7,308.1C281.2,305.2 283.8,300.4 285.4,297.3C287.1,294.3 289.2,290.4 290.1,288.7C291.0,286.9 292.2,284.7 292.8,283.7C293.4,282.7 294.5,280.8 295.2,279.5C298.8,272.8 301.3,268.3 302.2,267.2C302.6,266.6 303.5,265.0 304.1,263.7C304.8,262.3 305.7,260.7 306.1,260.2C306.6,259.6 307.3,258.4 307.8,257.5C308.3,256.6 309.4,254.9 310.2,253.7C310.9,252.5 312.1,250.7 312.6,249.7C313.2,248.7 314.2,247.2 314.7,246.5C315.3,245.8 316.4,244.1 317.3,242.8C318.2,241.5 319.7,239.5 320.6,238.2C322.8,235.0 330.6,225.3 333.4,222.2C336.2,219.1 341.0,214.4 342.9,213.0C343.6,212.5 344.5,211.7 344.9,211.4C345.4,211.0 347.0,210.1 348.5,209.3C351.2,208.0 351.5,207.9 354.8,207.7C358.1,207.6 358.4,207.6 360.1,208.4C363.6,210.2 365.3,212.2 367.3,217.3C368.2,219.5 368.2,219.5 368.1,228.3C368.1,233.9 367.9,237.8 367.7,238.8C367.5,239.8 367.2,241.5 367.0,242.7C366.8,243.9 366.3,246.4 365.9,248.3C365.4,250.2 365.0,252.1 365.0,252.6C365.0,253.7 360.6,271.3 359.0,276.8C358.6,278.1 358.0,280.1 357.7,281.3C357.4,282.5 356.5,285.6 355.7,288.1C353.7,294.6 353.9,296.1 356.2,292.3C362.0,282.8 371.2,270.5 377.1,264.1C385.8,254.7 390.8,251.3 397.0,250.3C399.5,250.0 400.1,250.0 401.8,250.5C403.8,251.1 405.9,252.3 407.2,253.7C408.8,255.5 411.0,260.5 411.4,263.3C411.9,267.8 411.5,275.6 410.5,279.0C410.3,279.8 410.0,281.2 409.8,282.0C409.6,283.7 408.6,288.4 407.7,291.8C407.3,293.1 406.9,294.8 406.7,295.7C406.3,297.8 403.2,310.0 402.2,313.5C401.4,316.2 399.6,323.9 398.7,328.1C398.2,330.9 398.9,331.5 400.6,329.5C401.1,328.9 403.3,326.4 405.5,323.9C407.7,321.5 410.3,318.4 411.3,317.2C412.3,316.0 414.3,313.7 415.6,312.1C420.8,306.0 421.3,305.2 422.2,301.8C422.4,300.9 423.1,298.7 423.8,297.0C424.4,295.3 426.3,289.7 428.0,284.7C431.2,275.2 433.2,269.3 433.7,268.2C433.8,267.8 434.6,265.6 435.3,263.3C436.0,261.0 437.1,257.9 437.7,256.3C438.2,254.8 438.9,252.8 439.2,252.0C439.8,250.0 441.3,245.7 441.6,244.8C441.9,244.2 444.3,237.2 447.1,228.8C448.7,223.8 451.5,216.0 452.4,213.8C453.6,210.9 456.4,209.6 460.0,210.3C462.8,210.8 464.2,211.8 464.7,213.4C465.2,215.3 465.1,218.1 464.5,219.9C464.2,220.7 464.0,221.6 464.0,222.0C464.0,222.3 463.6,223.8 463.0,225.3C461.9,228.4 461.8,229.4 462.5,229.3C462.8,229.2 465.8,226.4 469.2,223.0C479.9,212.5 481.2,211.5 488.7,208.9C491.2,208.0 492.1,207.9 496.3,207.8C501.4,207.6 502.3,207.8 506.3,209.3C507.3,209.7 508.8,210.4 509.6,211.0C510.4,211.5 511.1,212.0 511.2,212.0C511.6,212.0 515.0,215.8 516.1,217.5C517.3,219.4 519.7,224.2 519.7,224.8C519.7,225.1 520.0,225.9 520.3,226.7C521.3,229.1 521.8,234.3 521.5,240.6C521.4,243.6 521.2,246.8 521.0,247.7C519.9,253.6 517.3,261.4 514.6,266.9C513.6,269.2 512.7,271.3 512.7,271.7C512.7,272.6 512.7,272.6 518.0,270.7C522.6,269.2 523.5,268.9 529.5,267.7C541.3,265.3 545.4,264.6 556.5,263.7C566.3,262.8 591.3,263.0 598.7,264.0C599.9,264.2 602.9,264.4 605.3,264.6C610.2,265.0 613.0,265.4 628.2,267.3C647.5,269.9 650.3,270.3 650.7,270.5C650.9,270.6 652.6,270.9 654.4,271.2C663.5,272.3 669.4,273.0 671.6,273.4C672.9,273.5 676.4,273.9 679.3,274.2C682.3,274.4 684.8,274.7 685.0,274.8C685.8,275.3 706.4,276.7 713.9,276.7C719.8,276.7 730.2,275.8 732.7,275.1C733.7,274.8 735.3,274.5 736.3,274.3C737.3,274.1 738.5,273.8 739.0,273.5C739.5,273.2 740.2,273.0 740.5,273.0C741.4,273.0 745.1,271.2 747.3,269.7C753.2,265.8 755.0,262.2 755.0,254.6C755.0,248.1 755.9,245.8 758.8,244.4C761.6,243.0 764.9,243.9 766.8,246.5C768.3,248.4 768.7,252.5 768.0,258.9C767.1,267.1 764.4,272.5 758.6,277.7C756.0,279.9 754.8,280.8 751.2,282.5C746.6,284.7 746.2,284.8 742.5,286.0C731.8,289.2 714.4,290.1 693.7,288.7C681.6,287.8 663.9,286.0 650.3,284.2C640.0,282.8 636.3,282.3 633.2,282.0C631.5,281.8 628.3,281.4 626.0,281.2C623.7,280.9 619.6,280.4 616.8,280.2C614.0,279.9 611.6,279.7 611.4,279.5C611.2,279.4 607.8,279.0 603.8,278.7C599.8,278.3 595.4,277.9 594.0,277.7C588.2,277.0 569.0,276.6 559.5,276.9C550.2,277.3 544.0,278.1 537.3,279.8C536.3,280.0 533.9,280.6 531.8,281.0C523.5,282.7 506.4,288.0 503.8,289.8C501.8,291.1 498.5,294.8 495.2,299.5C489.1,308.1 482.3,314.9 475.8,318.8C471.2,321.7 466.1,323.0 462.4,322.3C459.4,321.8 457.6,320.9 455.9,319.1C453.2,316.2 452.0,312.9 451.9,308.7C451.8,305.1 452.6,301.8 454.5,297.9C456.6,293.7 457.9,291.8 460.9,288.8C465.7,283.8 470.9,281.3 478.3,280.2C479.9,279.9 482.2,279.6 483.5,279.4C484.8,279.2 487.2,278.9 488.8,278.7C490.4,278.5 492.0,278.2 492.4,278.0C492.9,277.7 493.6,276.5 497.0,270.2C501.4,262.0 504.8,253.5 505.8,248.3C506.1,247.1 506.4,245.5 506.7,244.7C507.0,243.7 507.1,241.3 507.1,237.7C507.1,232.5 507.1,232.0 506.2,229.7C505.1,226.7 504.9,226.3 503.6,224.9C501.3,222.4 497.1,221.6 493.2,222.8C488.3,224.4 482.6,228.3 478.3,233.1C476.0,235.5 472.1,240.3 471.5,241.4C471.3,241.7 470.3,243.3 469.2,244.9C468.1,246.5 467.0,248.2 466.7,248.7C465.4,251.2 460.3,261.4 460.3,261.6C460.3,261.8 459.9,262.7 459.4,263.7C458.9,264.7 458.2,266.2 457.8,267.2C457.4,268.1 456.2,270.7 455.1,273.0C452.8,278.1 450.7,283.0 448.8,287.7C448.1,289.6 446.9,292.2 446.4,293.5C445.8,294.8 444.8,297.0 444.3,298.3C443.8,299.7 442.8,302.1 442.2,303.7C441.5,305.2 440.3,308.2 439.5,310.3C438.6,312.4 437.5,315.1 437.0,316.3C436.5,317.5 435.6,319.6 435.1,321.0C434.6,322.4 433.5,325.2 432.7,327.3C431.2,330.9 427.9,339.5 426.3,343.7C425.9,344.7 424.9,347.3 424.0,349.5C423.1,351.7 421.9,354.9 421.3,356.7C420.7,358.4 420.1,360.1 420.0,360.4C419.5,361.2 416.8,368.8 415.6,372.6C414.5,376.0 411.8,382.7 410.6,384.8C410.4,385.2 409.7,387.1 409.0,389.1C408.3,391.2 407.2,394.0 406.7,395.5C406.2,397.0 405.3,399.4 404.8,400.8C404.3,402.3 403.6,404.5 403.1,405.7C402.6,406.9 402.1,408.4 401.8,409.0C399.7,414.8 399.1,416.2 398.1,417.2C395.8,419.5 392.9,420.0 388.8,418.6C386.4,417.8 386.1,417.5 385.6,414.7C385.4,413.1 385.5,412.1 386.0,409.3C386.8,405.3 387.5,403.3 390.7,395.2C390.8,394.8 391.5,392.9 392.1,391.0C392.8,389.1 393.7,386.4 394.2,385.2C394.6,383.9 395.3,382.1 395.6,381.2C395.8,380.2 396.4,378.8 396.7,377.8C397.0,376.9 398.3,373.3 399.4,369.8C400.6,366.3 402.0,362.5 402.4,361.3C402.9,360.1 403.8,357.4 404.5,355.2C405.2,353.0 406.0,350.6 406.4,349.8C406.7,349.0 407.0,348.2 407.0,347.9C407.0,347.6 407.3,346.7 407.7,346.0C409.0,343.3 408.2,342.1 406.3,344.0C403.1,347.2 399.0,349.4 395.5,350.0C390.0,350.9 386.7,348.8 384.6,343.3C383.9,341.3 383.8,340.7 383.8,335.2C383.8,330.7 384.0,328.4 384.5,326.0C385.4,321.3 387.2,313.3 388.2,309.8C389.9,303.7 390.7,300.5 391.2,298.7C391.7,296.5 392.8,292.2 393.5,290.0C394.6,286.2 396.8,274.2 397.2,269.7C397.4,267.2 397.3,266.7 396.8,266.3C396.3,265.9 395.8,266.3 391.7,270.6C385.7,276.8 382.9,280.1 379.6,284.5C378.1,286.5 376.4,288.9 375.7,289.8C375.0,290.8 372.6,294.4 370.2,298.0C367.8,301.6 365.7,304.9 365.4,305.3C365.0,305.8 363.8,307.8 362.5,309.8C361.3,311.8 359.3,315.0 358.1,316.8C356.9,318.7 355.1,321.6 354.1,323.3C351.2,328.4 349.5,330.7 347.2,333.4C344.5,336.5 342.4,337.7 339.4,337.7C337.5,337.7 337.2,337.6 336.1,336.5C335.4,335.9 334.4,334.6 333.9,333.6C332.9,332.0 332.9,331.8 332.9,327.0C332.9,323.1 333.1,321.1 334.0,316.5C335.1,310.3 336.2,305.3 336.6,304.0C336.8,303.5 337.4,301.1 338.0,298.7C338.6,296.2 339.2,293.5 339.5,292.7C339.7,291.8 340.1,290.6 340.2,289.8C340.3,289.1 340.7,287.4 341.2,286.0C341.6,284.6 342.0,283.0 342.2,282.3C342.3,281.7 342.7,280.2 343.0,279.0C344.3,274.4 346.4,266.5 348.0,259.7C350.8,248.0 351.0,246.9 351.3,244.8C351.5,243.7 351.9,241.1 352.3,239.0C353.1,234.3 353.7,226.9 353.4,225.2C353.3,224.5 353.0,223.8 352.7,223.7C352.2,223.6 346.0,229.8 342.8,233.8C341.4,235.7 339.2,238.4 338.0,239.8C334.7,243.7 327.0,255.0 321.8,263.4C320.8,265.0 318.8,268.2 314.8,274.6C311.0,280.5 300.5,298.1 297.3,303.8C296.6,305.1 295.9,306.3 295.7,306.5C295.6,306.7 294.8,308.0 294.0,309.5C293.2,311.0 292.4,312.4 292.2,312.7C291.9,312.9 291.0,314.5 290.2,316.2C289.3,317.8 288.5,319.3 288.3,319.5C288.2,319.7 287.4,321.1 286.6,322.7C285.8,324.2 284.7,326.2 284.3,327.0C282.9,329.5 279.2,336.9 277.0,341.4C274.3,347.1 271.8,350.5 268.8,352.2C267.4,353.0 266.9,353.1 264.2,353.1C261.7,353.2 260.9,353.0 260.1,352.5C255.9,349.8 254.6,345.7 255.3,337.2C255.5,334.8 255.9,332.4 256.0,331.8C256.2,331.3 256.5,329.6 256.8,328.2C257.1,326.7 257.6,324.5 257.9,323.3C258.3,322.1 259.2,319.0 259.9,316.3C260.7,313.7 262.0,309.6 262.8,307.4C263.6,305.1 264.3,303.1 264.3,302.9C264.3,302.7 264.7,301.7 265.1,300.6C265.5,299.4 266.6,296.6 267.5,294.3C268.3,292.0 269.3,289.4 269.7,288.5C270.1,287.6 271.0,285.0 271.8,282.8C272.6,280.6 274.1,276.7 275.1,274.2C276.2,271.6 277.0,269.4 277.0,269.2C277.0,269.0 277.8,267.0 278.7,264.7C279.6,262.5 280.3,260.5 280.3,260.2C280.3,260.0 280.6,259.3 281.0,258.6C281.4,257.9 281.7,256.9 281.7,256.3C281.7,255.3 281.6,255.3 280.6,255.4C280.0,255.5 277.0,256.5 274.0,257.5C269.0,259.2 265.2,260.2 258.2,261.5C256.7,261.8 254.5,262.2 253.2,262.5C250.4,263.1 241.2,264.2 234.6,264.7C232.1,264.9 221.7,265.0 211.5,265.0C197.5,265.0 193.0,265.1 192.7,265.5C192.1,266.1 191.9,279.0 192.3,285.5C192.7,291.2 194.0,303.0 194.6,307.0C194.8,308.0 195.2,310.2 195.5,311.8C196.9,320.3 202.5,340.3 205.5,347.3C205.9,348.3 206.6,350.1 207.0,351.2C208.9,356.0 213.5,366.1 216.8,372.2C218.9,376.1 225.4,387.0 226.6,388.7C227.1,389.3 228.3,391.0 229.3,392.5C230.3,394.0 231.7,396.0 232.5,396.9C233.2,397.9 234.7,399.7 235.7,401.0C239.2,405.6 242.0,409.0 242.3,409.0C242.5,409.0 242.9,409.5 243.2,410.1C244.3,411.8 254.4,422.0 258.8,425.9C261.0,427.8 263.5,430.0 264.3,430.8C265.8,432.1 277.4,440.8 279.8,442.4C280.6,442.9 282.7,444.3 284.7,445.5C293.3,451.2 305.6,457.6 316.2,461.8C319.7,463.2 322.8,464.3 323.0,464.3C323.2,464.3 323.6,464.5 323.9,464.6C324.7,465.0 327.5,465.9 329.8,466.6C330.9,467.0 332.8,467.6 334.1,468.1C335.3,468.6 336.6,469.0 337.0,469.0C337.3,469.0 338.0,469.1 338.4,469.3C338.8,469.5 341.0,470.0 343.3,470.5C345.6,471.0 349.1,471.7 350.9,472.2C352.8,472.7 355.3,473.2 356.4,473.3C357.6,473.5 360.1,473.8 362.0,474.1C381.5,477.1 390.2,477.8 404.4,477.6C413.8,477.4 418.8,477.0 426.3,475.8C428.1,475.5 430.8,475.1 432.5,474.8C436.4,474.2 441.6,473.1 444.5,472.3C445.8,472.0 448.4,471.2 450.3,470.7C456.7,468.9 468.8,464.5 475.3,461.5C481.2,458.8 488.8,455.0 490.6,453.8C491.4,453.4 492.1,453.0 492.2,453.0C492.4,453.0 503.6,446.3 508.2,443.3C510.6,441.8 513.6,440.0 514.9,439.4C517.4,438.2 518.4,438.1 521.1,438.8C522.5,439.2 523.4,438.8 526.4,436.8C535.0,430.9 549.9,417.4 555.3,410.5C555.9,409.8 556.5,409.1 556.7,409.0C557.8,408.3 564.7,399.2 569.3,392.3C572.2,388.0 574.9,384.0 575.3,383.4C575.7,382.9 576.0,382.2 575.9,382.0C575.7,381.8 574.1,381.7 571.6,381.7C569.3,381.7 567.0,381.6 566.3,381.4C565.7,381.2 564.8,381.0 564.4,381.0C563.5,381.0 556.6,377.7 554.3,376.2C551.8,374.5 549.3,372.3 549.3,371.7C549.3,371.1 550.6,369.7 551.1,369.7C551.2,369.7 551.3,370.2 551.1,370.9C551.0,372.0 551.1,372.3 552.1,373.3C553.5,374.7 557.6,377.7 558.1,377.7C558.3,377.7 559.7,378.1 561.1,378.6C565.1,380.1 567.9,380.4 573.4,380.3C577.4,380.1 578.6,379.9 581.0,379.2C584.9,377.9 587.1,376.8 589.4,374.7C590.5,373.7 590.6,373.2 589.7,372.6C589.2,372.3 589.1,372.1 589.4,371.6C589.7,371.2 590.1,371.1 591.4,371.2C592.4,371.4 593.2,371.3 593.5,371.0C593.8,370.8 594.2,370.7 594.5,370.8C595.1,371.0 595.2,372.2 594.7,372.5C594.5,372.6 594.3,373.0 594.3,373.3C594.4,375.3 600.5,378.5 606.8,379.8C609.7,380.5 615.8,380.5 619.2,379.8C622.2,379.3 627.2,377.3 629.0,376.0C634.0,372.4 634.6,371.3 632.6,369.4C632.0,368.8 631.3,368.3 631.2,368.3C630.8,368.3 628.2,366.6 627.9,366.1C627.8,365.9 627.2,365.6 626.7,365.3C626.1,365.1 625.7,364.8 625.7,364.6C625.7,364.4 626.3,363.5 627.0,362.6C627.7,361.6 628.9,359.8 629.5,358.5C631.3,355.0 631.0,354.6 625.3,353.3C623.8,352.9 622.1,352.7 621.6,352.8C620.7,353.0 620.7,352.9 620.7,351.8C620.7,351.2 620.9,350.1 621.2,349.4C621.4,348.8 621.8,347.0 621.9,345.5C622.1,342.1 621.9,341.7 618.9,341.7C616.5,341.6 616.9,341.2 619.7,340.9C620.7,340.8 621.7,340.6 622.0,340.5C622.3,340.4 622.8,340.5 623.1,340.8C623.7,341.2 623.7,341.4 623.3,344.2C623.1,345.8 622.8,348.1 622.5,349.3C622.3,350.5 622.1,351.6 622.2,351.7C622.3,351.8 623.0,352.0 623.8,352.2C626.5,352.6 631.2,353.9 631.9,354.4C632.1,354.6 632.3,355.1 632.3,355.5C632.3,356.5 629.9,361.1 628.5,362.9C627.1,364.5 627.1,365.5 628.4,365.6C628.9,365.7 629.5,366.0 629.9,366.4C630.2,366.7 630.6,367.0 630.7,367.0C631.1,367.0 634.7,369.9 635.2,370.6C635.9,371.4 635.8,372.1 634.7,373.1C633.4,374.5 630.1,376.9 629.2,377.2C628.8,377.3 628.2,377.7 627.8,378.0C627.0,378.7 622.4,380.6 620.3,381.0C616.6,381.9 615.3,382.0 612.0,381.8C607.7,381.6 604.4,380.7 600.5,378.8C598.9,378.1 597.4,377.5 597.3,377.5C597.1,377.6 596.5,378.7 595.9,379.9C595.3,381.2 594.3,383.1 593.6,384.3C592.9,385.4 592.2,386.7 592.0,387.1C591.8,387.5 591.3,388.4 590.9,389.0C590.5,389.7 589.4,391.6 588.4,393.2C587.4,394.8 585.7,397.4 584.7,399.0C582.2,402.7 581.1,404.3 579.5,406.8C578.3,408.6 574.9,413.3 570.9,418.4C566.2,424.6 554.1,437.4 550.4,440.3C549.7,440.8 548.9,441.5 548.5,441.8C548.1,442.2 546.3,443.7 544.5,445.2C542.7,446.6 539.3,449.4 537.1,451.2C534.8,453.1 532.8,454.7 532.7,454.7C532.5,454.7 532.2,454.4 532.0,454.0C531.5,453.0 530.8,453.2 529.1,454.6C528.2,455.3 526.8,456.3 526.0,456.8C524.2,457.8 521.0,461.0 521.0,461.8C521.0,462.9 516.8,466.4 512.5,468.7C506.6,472.0 504.4,473.1 499.8,475.3C493.5,478.3 493.0,478.6 493.0,477.9C493.0,477.5 496.3,475.4 500.3,473.3C501.5,472.7 503.2,471.7 504.2,471.1C505.1,470.5 506.0,470.0 506.2,470.0C506.7,470.0 510.4,466.5 510.3,466.1C510.2,465.8 507.6,466.8 506.3,467.7C506.1,467.9 504.1,469.0 502.0,470.1C499.9,471.3 495.6,473.7 492.5,475.4C487.6,478.1 485.1,479.5 479.9,482.2C477.8,483.3 479.7,483.5 484.8,482.8C485.5,482.7 486.0,482.7 486.0,482.9C486.0,483.1 484.9,484.1 483.6,485.0C481.3,486.7 481.1,486.8 475.9,487.9C472.9,488.5 469.8,489.2 468.8,489.5C464.7,490.7 457.2,492.2 449.9,493.2C448.2,493.4 446.1,493.8 445.4,494.0C444.3,494.3 438.8,495.0 428.5,496.0C424.3,496.4 397.5,496.7 391.8,496.3ZM555.2,366.7C555.7,366.1 556.4,365.6 556.7,365.5C557.5,365.2 557.6,363.5 556.8,363.2C556.6,363.1 556.2,362.6 556.0,362.2C555.8,361.7 555.5,361.3 555.3,361.3C555.2,361.3 555.0,361.1 555.0,360.9C555.0,360.6 554.8,360.2 554.5,360.0C554.3,359.8 553.9,359.1 553.8,358.6C553.7,358.0 553.3,357.1 553.1,356.6C552.4,355.4 552.8,354.5 554.2,354.4L555.1,354.3L554.4,355.2C553.4,356.5 553.5,357.1 555.2,359.6C555.7,360.1 556.0,360.8 556.0,361.1C556.0,361.3 556.3,361.7 556.7,361.9C557.0,362.2 557.3,362.5 557.3,362.8C557.3,363.0 557.7,363.5 558.1,363.8L558.8,364.3L557.8,365.2C556.7,366.3 554.9,367.7 554.5,367.7C554.3,367.7 554.6,367.2 555.2,366.7ZM556.2,353.7C556.6,353.3 557.1,353.2 559.7,352.9C561.4,352.7 561.4,352.7 560.5,353.1C559.2,353.7 555.7,354.2 556.2,353.7ZM562.3,352.7C562.3,352.5 562.5,352.3 562.7,352.2C563.1,351.9 563.1,350.7 562.5,349.1C562.2,348.4 562.0,346.2 561.9,344.3L561.8,340.8L563.8,340.7C565.9,340.6 570.5,341.5 570.9,342.1C571.0,342.3 570.7,342.4 569.8,342.2C569.1,342.1 567.4,341.9 566.0,341.8C563.5,341.6 563.4,341.6 562.8,342.5C562.1,343.5 562.3,345.9 563.3,349.8C563.7,351.2 563.9,352.5 563.8,352.7C563.6,353.1 562.3,353.1 562.3,352.7ZM611.0,343.0C611.0,342.9 610.7,341.3 610.4,339.3C609.6,334.9 609.0,333.4 607.7,333.1C607.2,333.0 606.7,332.9 606.5,332.9C605.9,332.7 607.5,331.7 608.3,331.7C609.4,331.7 610.0,332.4 610.4,334.5C611.0,337.8 612.2,341.7 612.7,342.0C612.9,342.2 613.1,342.4 613.0,342.5C612.8,342.7 611.0,343.1 611.0,343.0ZM583.5,337.0C581.3,334.8 578.6,333.3 576.8,333.2C575.1,333.1 574.7,332.6 575.7,331.9C576.3,331.5 576.9,331.7 578.3,332.7C578.6,332.8 579.6,333.3 580.5,333.7C582.7,334.6 585.7,337.0 585.7,337.7C585.7,338.6 585.0,338.4 583.5,337.0ZM598.1,336.8C597.7,336.2 597.2,335.3 596.8,334.7C595.9,332.8 592.8,330.0 591.8,330.0C590.9,330.0 590.9,330.0 591.5,329.3C592.9,327.8 594.2,328.9 597.4,333.9C598.3,335.2 599.3,336.4 599.7,336.5C600.2,336.7 600.3,336.8 600.0,337.2C599.4,337.9 598.9,337.8 598.1,336.8ZM470.8,304.4C474.3,301.0 478.2,296.6 478.2,296.0C478.2,294.4 473.3,296.7 470.4,299.7C468.1,302.0 466.1,306.0 466.9,306.8C467.5,307.4 468.4,306.8 470.8,304.4Z","pink":"M566.3,378.6C565.1,378.4 563.9,378.1 563.5,377.9C563.1,377.6 562.1,377.2 561.1,376.9C560.2,376.6 558.7,375.9 557.9,375.3C557.0,374.8 555.8,374.1 555.2,373.8C553.7,373.3 553.2,372.1 553.7,370.7C554.5,368.5 563.4,364.3 567.2,364.3C568.9,364.3 569.8,364.7 571.0,366.1C571.5,366.7 572.9,367.7 574.1,368.2C575.2,368.8 576.6,369.7 577.0,370.2C577.4,370.6 578.3,371.1 579.0,371.2C579.6,371.3 580.9,371.8 581.8,372.2C582.7,372.6 583.8,373.0 584.2,373.0C584.6,373.0 585.2,373.3 585.5,373.7C586.1,374.3 586.1,374.4 585.5,375.0C584.9,375.7 580.7,377.4 578.0,378.2C575.7,378.8 569.1,379.0 566.3,378.6ZM608.5,378.7C606.4,378.4 599.9,376.0 598.8,375.2C598.2,374.7 598.2,374.6 599.3,373.6C600.8,372.3 602.6,371.6 603.5,371.8C604.0,371.9 604.6,371.7 605.1,371.3C605.6,370.9 606.9,370.2 608.0,369.6C609.1,369.0 610.8,367.8 611.6,366.9C613.1,365.4 613.5,365.2 615.8,364.7L618.4,364.1L621.1,365.0C623.8,365.9 628.3,368.2 630.1,369.7C631.0,370.4 631.2,371.4 630.8,372.5C630.3,373.8 625.4,376.3 620.5,377.8C617.2,378.8 612.1,379.2 608.5,378.7ZM581.6,368.3C580.5,367.8 579.4,367.3 579.0,367.3C578.7,367.3 577.8,366.8 577.0,366.2C576.2,365.5 575.4,365.0 575.2,365.0C574.7,365.0 569.0,359.0 568.3,357.7C567.9,357.0 567.3,356.0 567.0,355.4C566.1,354.1 563.9,345.9 564.1,344.7C564.2,343.9 564.3,343.8 565.7,343.7C567.7,343.6 571.9,344.3 573.5,345.0C574.2,345.4 575.3,345.7 575.9,345.9C576.5,346.0 577.3,346.5 577.8,346.9C578.2,347.4 579.0,348.1 579.5,348.4C580.6,349.2 581.2,351.5 581.5,355.6C581.7,358.2 581.9,359.3 582.7,361.0C583.2,362.1 583.7,363.2 583.7,363.5C583.7,363.7 584.2,364.6 584.9,365.6C587.2,369.0 585.5,370.4 581.6,368.3ZM598.6,368.6C598.3,367.9 598.6,367.1 600.3,363.6C602.4,359.2 603.0,357.2 603.0,354.0C603.0,351.1 603.7,349.6 606.0,347.8C609.3,345.3 613.8,343.7 617.5,343.7C619.6,343.7 620.2,343.9 620.4,344.7C620.4,344.9 620.0,347.2 619.4,349.7C618.2,354.6 616.7,357.8 615.0,359.0C614.4,359.4 613.6,360.3 613.1,361.1C612.7,361.8 611.8,362.6 611.3,362.9C610.3,363.4 608.6,364.8 605.5,367.5C605.0,368.0 604.2,368.3 603.7,368.3C603.2,368.3 602.2,368.6 601.6,368.8C599.9,369.5 599.0,369.5 598.6,368.6ZM590.4,367.8C589.2,366.2 586.8,362.1 586.5,361.0C586.4,360.5 586.1,359.9 585.8,359.7C585.2,358.9 585.0,358.2 584.7,354.1C584.4,350.9 584.5,349.8 585.0,346.4C585.6,342.6 586.2,340.5 586.7,339.8C586.8,339.7 587.5,338.4 588.2,337.1C589.3,334.8 591.5,332.3 592.4,332.3C593.8,332.3 597.2,338.2 598.7,343.2C600.7,350.5 600.0,358.3 596.7,363.6C596.2,364.3 595.5,365.6 595.2,366.4C594.6,367.9 593.3,369.0 592.1,369.0C591.7,369.0 591.0,368.5 590.4,367.8ZM559.1,361.7C558.8,361.5 558.0,360.9 557.6,360.3C555.1,357.4 556.5,355.0 560.8,355.0C562.5,355.0 562.6,355.0 563.8,356.6C565.0,358.1 565.3,359.4 564.7,360.2C564.5,360.7 560.9,362.0 560.2,362.0C560.0,362.0 559.5,361.8 559.1,361.7ZM621.7,361.6C619.9,361.1 619.7,360.8 619.7,358.6C619.7,356.9 619.8,356.5 620.5,355.8C621.3,355.0 621.5,354.9 624.0,355.0C627.0,355.2 628.0,355.8 628.0,357.5C628.0,358.6 626.2,361.4 625.2,361.8C624.4,362.1 623.1,362.0 621.7,361.6ZM578.4,343.9C578.0,343.7 577.2,343.0 576.5,342.4C575.2,341.2 575.0,339.9 575.8,337.7C576.4,335.9 576.6,335.7 577.7,335.7C579.8,335.7 581.8,337.2 582.4,339.1C583.3,342.7 581.1,345.4 578.4,343.9ZM602.9,343.5C601.9,342.5 601.4,339.7 602.0,338.2C602.4,337.1 605.2,335.3 606.3,335.4C607.5,335.5 608.5,337.6 608.5,339.7C608.4,341.6 608.1,342.0 606.1,343.2C604.4,344.1 603.6,344.2 602.9,343.5Z"};
+
+// símbolo "mp" redesenhado em vetor a partir da arte oficial
+const MP_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MP_VB.join(' ')}"><path fill="#5fc3e4" d="${MP.sil}"/><path fill="#0a2399" d="${MP.navy}"/><path fill="#e2879c" d="${MP.pink}"/></svg>`;
+document.querySelectorAll('.mp').forEach(e=>e.innerHTML=MP_SVG);
+window.MP=MP;
+
+const hd=document.getElementById('hd'),pb=document.querySelector('.pbar'),wa=document.querySelector('.wa');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.menu a')];
+const figs=[...document.querySelectorAll('.tour figure')],caps=[...document.querySelectorAll('.caps>div')],bars=[...document.querySelectorAll('.tour .bar b')],tn=document.getElementById('tn'),tour=document.querySelector('.tour');
+const pars=[...document.querySelectorAll('[data-par]')];
+function onScroll(){
+ const y=scrollY,h=innerHeight;wa.classList.toggle('hide',innerWidth<620&&y<h*.6);hd.style.top=Math.max(0,pb.offsetHeight-y)+'px';
+ hd.classList.toggle('s',y>h*.85 && !(y>tour.offsetTop-80&&y<tour.offsetTop+tour.offsetHeight-h));
+ const r=tour.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(tour.offsetHeight-h)));const n=figs.length;
+ figs.forEach((f,i)=>{const s=(i===0?0:Math.min(1,Math.max(0,p*(n-1)*1.15-(i-1)*1.15)));
+  if(i>0)f.style.clipPath=`inset(${(1-s)*100}% 0 0 0)`;
+  const local=Math.min(1,Math.max(0,p*(n)-i));f.querySelector('.frame img').style.transform=`scale(${1.14-local*.12}) translateY(${(local-.5)*-3}%)`});
+ const idx=Math.min(n-1,Math.floor(p*(n-1)*1.15+.5));caps.forEach((c,i)=>c.classList.toggle('on',i===idx));tn.textContent=`0${idx+1} / 0${n}`;
+ bars.forEach((b,i)=>b.style.transform=`scaleX(${Math.min(1,Math.max(0,p*n-i))})`);
+ pars.forEach(im=>{const b=im.parentElement.getBoundingClientRect();const k=+im.dataset.par;im.style.transform=`translateY(${(b.top+b.height/2-h/2)*-k}px)`});
+ let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<h*.4)cur=s.id});
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+const cv=document.getElementById('wall'),hero=document.querySelector('.hero');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});}catch(e){hero.insertAdjacentHTML('afterbegin','<div class="fallbackwall"><span class="mp" style="width:320px;height:190px">'+document.querySelector('.mp').innerHTML+'</span></div>');throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1;R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.background=new THREE.Color(0xf2f2f0);
+const pm=new THREE.PMREMGenerator(R);
+// estúdio claro para o acrílico brilhante
+const env=new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.SphereGeometry(20,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){vec3 a=vec3(.55,.56,.58),b=vec3(.8,.8,.8),c=vec3(.25,.25,.26);float t=p.y;vec3 col=t>0.?mix(b,a,t):mix(b,c,-t);gl_FragColor=vec4(col,1.);}'})));
+function strip(w,h,x,y,z,k){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+strip(9,1.2,-6,7,8,6);strip(1.2,9,9,1,7,4.5);strip(5,5,0,12,2,3);strip(14,.6,0,3,12,5);
+S.environment=pm.fromScene(env,.02).texture;
+const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,9);
+
+// mármore branco com veios suaves (parede da recepção)
+function marble(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.fillStyle='#f4f4f2';x.fillRect(0,0,1024,1024);
+ x.filter='blur(1.2px)';for(let i=0;i<26;i++){x.strokeStyle=`rgba(${150+Math.random()*40|0},${150+Math.random()*40|0},${160+Math.random()*40|0},${.1+Math.random()*.22})`;x.lineWidth=.6+Math.random()*2.4;x.beginPath();let px=Math.random()*1024,py=Math.random()*1024;x.moveTo(px,py);
+  for(let k=0;k<8;k++){px+=(Math.random()-.3)*260;py+=(Math.random()-.5)*200;x.quadraticCurveTo(px-60+Math.random()*120,py-60+Math.random()*120,px,py)}x.stroke()}
+ x.filter='blur(30px)';for(let i=0;i<10;i++){x.fillStyle=`rgba(220,222,226,${Math.random()*.25})`;x.beginPath();x.arc(Math.random()*1024,Math.random()*1024,80+Math.random()*200,0,7);x.fill()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);t.anisotropy=8;return t}
+const wallMat=new THREE.MeshStandardMaterial({map:marble(),roughness:.38,metalness:0,envMapIntensity:.35});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(36,24),wallMat);S.add(wall);
+S.add(new THREE.HemisphereLight(0xffffff,0xbfc3cc,.8));
+const spot=new THREE.SpotLight(0xfff6ec,80,40,.62,.9,1.6);spot.position.set(-2.5,4.5,6.5);spot.target.position.set(0,.4,0);S.add(spot,spot.target);
+spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0006;spot.shadow.normalBias=.01;spot.shadow.camera.near=2;spot.shadow.camera.far=20;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;wall.receiveShadow=true;
+const key=new THREE.DirectionalLight(0xffffff,.5);key.position.set(3,2,5);S.add(key);
+
+const G=new THREE.Group();S.add(G);
+const LOCK_W=4.2;                      // largura do símbolo; proporções da arte: símbolo 0,592 de altura, textos abaixo
+const ICON_H=LOCK_W*449/758, TXT_H=LOCK_W*.27, GAP=LOCK_W*.06, LOCK_H=ICON_H+GAP+TXT_H;
+
+// ripado de madeira dos dois lados (como na recepção)
+function woodTex(){const c=document.createElement('canvas');c.width=64;c.height=1024;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,64,0);g.addColorStop(0,'#b39071');g.addColorStop(.5,'#d2b393');g.addColorStop(1,'#b39071');x.fillStyle=g;x.fillRect(0,0,64,1024);
+ for(let i=0;i<60;i++){x.strokeStyle=`rgba(120,75,35,${Math.random()*.18})`;x.lineWidth=Math.random()*2;x.beginPath();const px=Math.random()*64;x.moveTo(px,0);x.bezierCurveTo(px+Math.random()*8-4,300,px+Math.random()*8-4,700,px+Math.random()*6-3,1024);x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const woodMat=new THREE.MeshStandardMaterial({map:woodTex(),roughness:.62});
+const slatG=new THREE.BoxGeometry(.105,9,.07);
+for(const s of [-1,1]){const cx=s*(LOCK_W/2+.95);for(let i=0;i<6;i++){const m=new THREE.Mesh(slatG,woodMat);m.position.set(cx+(i-2.5)*.155,0,.035);m.castShadow=true;m.receiveShadow=true;G.add(m)}}
+// luz quente do lustre, vinda de cima
+{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,0,4,128,0,240);g.addColorStop(0,'rgba(255,236,205,.85)');g.addColorStop(.4,'rgba(255,236,205,.25)');g.addColorStop(1,'rgba(255,236,205,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(5.5,3.2),new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.5}));m.position.set(0,LOCK_H/2+.6,.01);G.add(m)}
+
+// ---- símbolo em acrílico: base azul-claro + "mp" azul + lótus rosa ----
+function flatCaps(g){const P=g.attributes.position.array,N=g.attributes.normal.array,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();
+ for(let i=0;i<P.length;i+=9){a.fromArray(P,i);b.fromArray(P,i+3);c.fromArray(P,i+6);n.subVectors(c,b).cross(a.clone().sub(b)).normalize();
+  if(Math.abs(n.z)>.9999){const z=Math.sign(n.z);for(let k=0;k<3;k++){N[i+k*3]=0;N[i+k*3+1]=0;N[i+k*3+2]=z}}}
+ g.attributes.normal.needsUpdate=true;return g}
+function svgGeo(d,k,ox,oy,depth,bevel){const data=new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);const shapes=[];
+ data.paths.forEach(p=>SVGLoader.createShapes(p).forEach(s=>shapes.push(s)));
+ let g=new THREE.ExtrudeGeometry(shapes,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:.4,bevelSegments:4,curveSegments:8,steps:1});
+ g.scale(k,-k,1);g.translate(-ox*k,oy*k,0);
+ const P=g.attributes.position,arr=P.array;for(let i=0;i<arr.length;i+=9){for(let j=0;j<3;j++){const t=arr[i+3+j];arr[i+3+j]=arr[i+6+j];arr[i+6+j]=t}}P.needsUpdate=true;
+ g.computeVertexNormals();return flatCaps(toCreasedNormals(g,Math.PI/3.2))}
+const k=LOCK_W/758, OX=16+758/2, OY=53+449/2;
+const acr=(c,r)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:0,clearcoat:.35,clearcoatRoughness:.15,envMapIntensity:.3});
+const base=new THREE.Mesh(svgGeo(window.MP.sil,k,OX,OY,.03,.012),acr(0x48b4dc,.35));
+const navy=new THREE.Mesh(svgGeo(window.MP.navy,k,OX,OY,.04,.012),acr(0x041568,.3));
+const pink=new THREE.Mesh(svgGeo(window.MP.pink,k,OX,OY,.045,.012),acr(0xe2879c,.3));
+const icon=new THREE.Group();base.position.z=.05;navy.position.z=.075;pink.position.z=.08;
+[base,navy,pink].forEach(m=>{m.castShadow=true;icon.add(m)});icon.position.y=LOCK_H/2-ICON_H/2;G.add(icon);
+// textos da marca (Montserrat fina espaçada + linha azul)
+async function words(){await document.fonts.load('300 120px Montserrat');await document.fonts.load('400 100px "Open Sans"');
+ const c=document.createElement('canvas');c.width=2048;c.height=Math.round(2048*TXT_H/LOCK_W);const x=c.getContext('2d');
+ x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#4a4a4a';x.font='300 150px Montserrat, sans-serif';
+ const t='MICHELE PIRA',sp=74;let w=0;for(const ch of t)w+=x.measureText(ch).width+sp;w-=sp;let px=1024-w/2;x.textAlign='left';for(const ch of t){x.fillText(ch,px,165);px+=x.measureText(ch).width+sp}
+ x.textAlign='center';x.fillStyle='#1d3fae';x.font='400 132px "Open Sans", sans-serif';x.fillText('Estética - Saúde Integrativa',1024,c.height-62);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(LOCK_W,TXT_H),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ m.position.set(0,-LOCK_H/2+TXT_H/2,.03);m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.4});m.castShadow=true;G.add(m)}
+words();
+
+const hc=document.querySelector('.hcopy .wrap>div');
+function size(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();fit()}
+let baseX=0,baseY=0;
+function fit(){const W=hero.clientWidth,H=hero.clientHeight;let x0,x1,y0,y1;
+ if(W>900){const r=hc.getBoundingClientRect(),hr=hero.getBoundingClientRect();x0=r.right-hr.left+W*.04;x1=W-Math.max(40,W*.05);y0=Math.max(100,H*.17);y1=H-Math.max(46,H*.09)}
+ else{x0=W*.06;x1=W*.94;y0=Math.max(90,H*.13);y1=hc.getBoundingClientRect().top-hero.getBoundingClientRect().top-Math.max(26,H*.05)}
+ const d=C.position.z-.1,vh=2*d*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),px2w=vh/H;
+ const sc=Math.min(1.1,(y1-y0)*px2w/(LOCK_H*1.06)*(W>900?.84:1),(x1-x0)*px2w/(LOCK_W+(W>900?2.6:.2)));G.scale.setScalar(sc);
+ baseX=((x0+x1)/2-W/2)*px2w;baseY=(H/2-(y0+y1)/2)*px2w;G.position.set(baseX,baseY,0)}
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+let gx=0,gy=0;addEventListener('deviceorientation',e=>{if(e.gamma!=null){gx=Math.max(-1,Math.min(1,e.gamma/30))*.5;gy=Math.max(-1,Math.min(1,(e.beta-45)/30))*.5}});
+const clk=new THREE.Clock();let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(hero);
+addEventListener('resize',size);document.fonts.ready.then(size);size();
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clk.getElapsedTime();
+ mx+=((tx||gx)-mx)*.05;my+=((ty||gy)-my)*.05;
+ const sp=Math.min(1,scrollY/hero.clientHeight);
+ C.position.set(mx*1.1+Math.sin(t*.25)*.08,-my*.7+sp*.6,9+sp*3.2);C.lookAt(mx*.3,-my*.2+sp*.4,0);
+ spot.position.x=baseX-2.5+Math.sin(t*.35)*2.2+mx*4;spot.position.y=4.5+my*-2;spot.target.position.set(baseX,baseY+.3,0);
+ icon.rotation.y=mx*.12;icon.rotation.x=my*.06;
+ R.render(S,C)})();
+</script>
 </body>
 </html>
