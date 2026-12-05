@@ -54,7 +54,7 @@ header.s{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-bac
 .btn.sm{height:44px;padding:0 22px}
 
 /* hero: a parede da recepção */
-.hero{position:relative;height:100vh;min-height:640px;background:var(--tq);overflow:hidden}
+.hero{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:520px;background:var(--tq);overflow:hidden}
 #wall{position:absolute;inset:0;width:100%;height:100%}
 .hero .fallbackwall{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 10%,#5cc6dd,var(--tq) 45%,var(--tq2));display:flex;align-items:center;justify-content:center}
 .hcopy{position:absolute;left:0;right:0;bottom:7vh;z-index:3;text-align:center;color:var(--navy);pointer-events:none}
@@ -364,7 +364,7 @@ window.logoReady=new Promise(res=>{
   x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,sw,sh,0,0,W,H);
   const id=x.getImageData(0,0,W,H),d=id.data;const A=new Float32Array(W*H);
   const V=new Float32Array(W*H);for(let i=0;i<W*H;i++)V[i]=d[i*4]-d[i*4+2];
-  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;const v=(V[i]*4+V[i-1]+V[i+1]+V[i-W]+V[i+W])/8;A[i]=smooth(30,56,v)}
+  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;const v=(V[i]*4+V[i-1]+V[i+1]+V[i-W]+V[i+W])/8;A[i]=smooth(8,40,v)}
   // máscara (branco + alfa)
   for(let i=0;i<W*H;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=A[i]*255}
   x.putImageData(id,0,0);
@@ -393,7 +393,7 @@ function size(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false
 function wallTex(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,512,512);
  const id=x.getImageData(0,0,512,512);for(let i=0;i<id.data.length;i+=4){const n=128+(Math.random()-.5)*26;id.data[i]=id.data[i+1]=id.data[i+2]=n}x.putImageData(id,0,0);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);return t}
-const wallMat=new THREE.MeshStandardMaterial({color:0x17a3c1,roughness:.92,metalness:0,bumpMap:wallTex(),bumpScale:.6});
+const wallMat=new THREE.MeshStandardMaterial({color:0x0b7f9c,roughness:.92,metalness:0,bumpMap:wallTex(),bumpScale:.6});
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(60,40),wallMat);S.add(wall);
 const amb=new THREE.HemisphereLight(0xe8fbff,0x0b5d70,.75);S.add(amb);
 const spot=new THREE.SpotLight(0xfff2dc,120,40,.6,.9,1.6);spot.position.set(-2.5,4.5,6.5);spot.target.position.set(0,.6,0);S.add(spot,spot.target);
