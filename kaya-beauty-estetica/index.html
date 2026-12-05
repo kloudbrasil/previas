@@ -460,9 +460,12 @@ function rdp(P,eps){if(P.length<3)return P;const a=P[0],b=P[P.length-1];let md=0
  for(let i=1;i<P.length-1;i++){const d=Math.abs(dy*P[i][0]-dx*P[i][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>md){md=d;mi=i}}
  if(md>eps){const L=rdp(P.slice(0,mi+1),eps),Rr=rdp(P.slice(mi),eps);return L.slice(0,-1).concat(Rr)}return[a,b]}
 function inside(pt,L){let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function smoothLoop(l,sig){if(sig<=0)return l;const n=l.length,r=Math.ceil(sig*2.5),wts=[];let ws=0;for(let k=-r;k<=r;k++){const v=Math.exp(-k*k/(2*sig*sig));wts.push(v);ws+=v}
+ const o=new Array(n);for(let i=0;i<n;i++){let x=0,y=0;for(let k=-r;k<=r;k++){const p=l[(i+k+n*4)%n],v=wts[k+r];x+=p[0]*v;y+=p[1]*v}o[i]=[x/ws,y/ws]}return o}
+const Q=new URLSearchParams(location.search);const P={iso:+(Q.get('iso')||18),br:+(Q.get('br')||2),sig:+(Q.get('sig')||5),eps:+(Q.get('eps')||.35)};
 function logoGeometry(L,w,h){
- const F=boxBlur(boxBlur(L.V,L.W,L.H,2),L.W,L.H,2);
- let loops=trace(F,L.W,L.H,24).filter(l=>Math.abs(area(l))>260).map(l=>{const q=rdp(l.concat([l[0]]),.45);q.pop();return q}).filter(l=>l.length>3);
+ const F=boxBlur(boxBlur(L.V,L.W,L.H,P.br),L.W,L.H,P.br);
+ let loops=trace(F,L.W,L.H,P.iso).filter(l=>Math.abs(area(l))>260).map(l=>{const q=rdp(smoothLoop(l,l.length>60?P.sig:0).concat([l[0]]),P.eps);q.pop();return q}).filter(l=>l.length>3);
  if(!loops.length)return null;
  const info=loops.map(l=>({l,a:Math.abs(area(l)),depth:0,parent:null}));
  info.forEach(o=>{info.forEach(p=>{if(p!==o&&p.a>o.a&&inside(o.l[0],p.l)){o.depth++;if(!o.parent||p.a<o.parent.a)o.parent=p}})});
