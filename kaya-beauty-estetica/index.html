@@ -73,9 +73,15 @@ header.s{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-bac
 .tour .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .tour figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path}
 .tour figure:first-child{clip-path:inset(0 0 0 0)}
-.tour figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
-.tour figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,35,58,.15) 0%,rgba(21,35,58,0) 35%,rgba(21,35,58,.72) 100%)}
-.tour .cap{position:absolute;left:0;right:0;bottom:9vh;z-index:3;color:#fff}
+.tour figure img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.1) brightness(.72);transform:scale(1.2)}
+.tour .frame{position:absolute;right:max(24px,calc((100% - 1180px)/2));top:50%;height:min(74vh,720px);aspect-ratio:3/4;transform:translateY(-46%);border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.6);border:1px solid rgba(236,213,159,.45)}
+.tour .frame.wide{aspect-ratio:5/4;height:min(64vh,620px);border-radius:26px}
+.tour .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.tour .cap h3,.tour .cap p{max-width:min(560px,48vw)}
+.tour .cap .wrap{flex-direction:column;align-items:flex-start}
+.tour figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,35,58,.55) 0%,rgba(21,35,58,.1) 60%,rgba(21,35,58,0) 100%);pointer-events:none}
+@media(max-width:900px){.tour .frame{inset:0;right:0;height:auto;aspect-ratio:auto;transform:none;border-radius:0;border:0;box-shadow:none}.tour .cap h3,.tour .cap p{max-width:none}.tour figure:after{background:linear-gradient(180deg,rgba(21,35,58,.1) 0%,rgba(21,35,58,0) 35%,rgba(21,35,58,.78) 100%);z-index:1}}
+.tour .cap{position:absolute;left:0;right:0;bottom:12vh;z-index:3;color:#fff}
 .tour .cap .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .tour .cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.05}
 .tour .cap h3 em{font-style:italic;color:var(--gold-l)}
@@ -84,8 +90,8 @@ header.s{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-bac
 .tour .num .wrap{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
 .tour .bar{display:flex;gap:8px}.tour .bar i{width:34px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}.tour .bar i b{position:absolute;inset:0;background:var(--gold-l);transform:scaleX(0);transform-origin:left}
 .caps{position:absolute;inset:0;z-index:3}
-.caps>div{position:absolute;inset:0;opacity:0;transition:opacity .5s}
-.caps>div.on{opacity:1}
+.caps>div{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
+.caps>div.on{opacity:1;transform:none;transition:opacity .7s .2s,transform .7s .2s}
 
 /* seções */
 section{position:relative;padding:130px 0}
@@ -227,10 +233,10 @@ footer a{color:#fff}
 <!-- PASSEIO PELO ESPAÇO REAL -->
 <section class="tour" id="espaco" style="padding:0">
  <div class="stage">
-  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYpFHoL3P84aBk000bQgwn_J6ikHvbPWJSjATrYxs_Sskm0Xrx7VewOUZKUUOw1Zij2znTxPm-DiTZId8oG7glqaExvvfFM-MaRLdlrFIxBYdfmsZ-egTauuU_pb_708lTRE9Hi-ypSMzj=w1600" alt="Fachada turquesa da Kaya Beauty" style="object-position:50% 30%"></figure>
-  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R85mnHRey21oqCKFXsQ3ACSCRwgTMu63gj0_kp-edcHZ7EyU8aHMsUJPEyjm-31JMpbZkksLQBNJji1TWXYgEEv0sUCrH1y2kaGF5U3n-jzUgl8H0ZdXRMfBJEb3YOdh0MLn98Oe2YnM0=w1600" alt="Recepção da Kaya Beauty" style="object-position:50% 30%"></figure>
-  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-PhAvA2JprcWxnr7FpKe-IKDRMin0Xz5rIkzH4QmV5i6tS3PGp0NCclk5auLLJw0lMFJhtDhhQ5pWay-HR9X5slqnACxkFKmm7FPUXeUr8p6KmufskuaaoWHtnaDYlbk5d4YvSSW1G75b=w1600" alt="Sala de espera" style="object-position:50% 55%"></figure>
-  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQbrQoxBwSHr9C3CPQpyhDYdub5mqM4aXtyIM8RnPrmaLyp6WxbYtCp7Vi3lYguXAZ54DUSXWuJzYO0kKTgDeYX7VHK8Sm8ldc3_qgmD5qmpid-1AtwA8Bw0fP-6MnBPmIQTbjjnzS06LC=w1600" alt="Sala de procedimentos" style="object-position:50% 60%"></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYpFHoL3P84aBk000bQgwn_J6ikHvbPWJSjATrYxs_Sskm0Xrx7VewOUZKUUOw1Zij2znTxPm-DiTZId8oG7glqaExvvfFM-MaRLdlrFIxBYdfmsZ-egTauuU_pb_708lTRE9Hi-ypSMzj=w1600" style="object-position:50% 30%"><div class="frame wide"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYpFHoL3P84aBk000bQgwn_J6ikHvbPWJSjATrYxs_Sskm0Xrx7VewOUZKUUOw1Zij2znTxPm-DiTZId8oG7glqaExvvfFM-MaRLdlrFIxBYdfmsZ-egTauuU_pb_708lTRE9Hi-ypSMzj=w1600" alt="Fachada turquesa da Kaya Beauty" style="object-position:50% 30%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R85mnHRey21oqCKFXsQ3ACSCRwgTMu63gj0_kp-edcHZ7EyU8aHMsUJPEyjm-31JMpbZkksLQBNJji1TWXYgEEv0sUCrH1y2kaGF5U3n-jzUgl8H0ZdXRMfBJEb3YOdh0MLn98Oe2YnM0=w1600" style="object-position:50% 30%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R85mnHRey21oqCKFXsQ3ACSCRwgTMu63gj0_kp-edcHZ7EyU8aHMsUJPEyjm-31JMpbZkksLQBNJji1TWXYgEEv0sUCrH1y2kaGF5U3n-jzUgl8H0ZdXRMfBJEb3YOdh0MLn98Oe2YnM0=w1600" alt="Recepção da Kaya Beauty" style="object-position:50% 30%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-PhAvA2JprcWxnr7FpKe-IKDRMin0Xz5rIkzH4QmV5i6tS3PGp0NCclk5auLLJw0lMFJhtDhhQ5pWay-HR9X5slqnACxkFKmm7FPUXeUr8p6KmufskuaaoWHtnaDYlbk5d4YvSSW1G75b=w1600" style="object-position:50% 55%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-PhAvA2JprcWxnr7FpKe-IKDRMin0Xz5rIkzH4QmV5i6tS3PGp0NCclk5auLLJw0lMFJhtDhhQ5pWay-HR9X5slqnACxkFKmm7FPUXeUr8p6KmufskuaaoWHtnaDYlbk5d4YvSSW1G75b=w1600" alt="Sala de espera" style="object-position:50% 55%"></div></figure>
+  <figure><img alt="" class="bg" aria-hidden="true" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQbrQoxBwSHr9C3CPQpyhDYdub5mqM4aXtyIM8RnPrmaLyp6WxbYtCp7Vi3lYguXAZ54DUSXWuJzYO0kKTgDeYX7VHK8Sm8ldc3_qgmD5qmpid-1AtwA8Bw0fP-6MnBPmIQTbjjnzS06LC=w1600" style="object-position:50% 60%"><div class="frame"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQbrQoxBwSHr9C3CPQpyhDYdub5mqM4aXtyIM8RnPrmaLyp6WxbYtCp7Vi3lYguXAZ54DUSXWuJzYO0kKTgDeYX7VHK8Sm8ldc3_qgmD5qmpid-1AtwA8Bw0fP-6MnBPmIQTbjjnzS06LC=w1600" alt="Sala de procedimentos" style="object-position:50% 60%"></div></figure>
   <div class="num"><div class="wrap"><span id="tn">01 / 04</span><span class="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span></div></div>
   <div class="caps">
    <div class="on"><div class="cap"><div class="wrap"><h3>Na Gonçalves Crespo, <em>286.</em></h3><p>A fachada turquesa é fácil de achar, a poucos passos do metrô Tatuapé.</p></div></div></div>
@@ -344,7 +350,7 @@ function onScroll(){
  const r=tour.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(tour.offsetHeight-h)));const n=figs.length;
  figs.forEach((f,i)=>{const s=(i===0?0:Math.min(1,Math.max(0,p*(n-1)*1.15-(i-1)*1.15)));
   if(i>0)f.style.clipPath=`inset(${(1-s)*100}% 0 0 0)`;
-  const local=Math.min(1,Math.max(0,p*(n)-i));f.firstElementChild.style.transform=`scale(${1.18-local*.14}) translateY(${(local-.5)*-3}%)`});
+  const local=Math.min(1,Math.max(0,p*(n)-i));f.querySelector('.frame img').style.transform=`scale(${1.14-local*.12}) translateY(${(local-.5)*-3}%)`});
  const idx=Math.min(n-1,Math.floor(p*(n-1)*1.15+.5));caps.forEach((c,i)=>c.classList.toggle('on',i===idx));tn.textContent=`0${idx+1} / 0${n}`;
  bars.forEach((b,i)=>b.style.transform=`scaleX(${Math.min(1,Math.max(0,p*n-i))})`);
  pars.forEach(im=>{const b=im.parentElement.getBoundingClientRect();const k=+im.dataset.par;im.style.transform=`translateY(${(b.top+b.height/2-h/2)*-k}px)`});
@@ -425,7 +431,7 @@ Promise.all([logoReady,document.fonts.ready]).then(([L])=>{
   logoMesh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,alphaMap:tex,alphaTest:.35});
   G.add(logoMesh);
  }
- wm=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.51),new THREE.MeshStandardMaterial({map:wordmark(),transparent:true,roughness:.6,metalness:0}));
+ wm=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.51),new THREE.MeshBasicMaterial({map:wordmark(),transparent:true}));
  wm.position.set(0,-1.25,.06);wm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:wm.material.map,alphaTest:.4});G.add(wm);
  fit();
 });
