@@ -60,7 +60,7 @@ header.s{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-bac
 .hcopy{position:absolute;left:0;right:0;bottom:7vh;z-index:3;text-align:center;color:var(--navy);pointer-events:none}
 .hcopy *{pointer-events:auto}
 .eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;font-weight:600}
-.hcopy h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.08;margin:14px auto 0;max-width:900px;letter-spacing:-.01em}
+.hcopy h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,min(4.4vw,6.4vh),3.9rem);line-height:1.08;margin:14px auto 0;max-width:900px;letter-spacing:-.01em}
 .hcopy h1 em{color:#fff;font-style:italic}
 .hcopy .row{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .hcopy .btn.ghost{border-color:rgba(21,35,58,.45)}
@@ -331,14 +331,14 @@ footer a{color:#fff}
 
 <script>
 // ---------- UI ----------
-const hd=document.getElementById('hd');
+const hd=document.getElementById('hd'),pb=document.querySelector('.pbar');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('.menu a')];
 const figs=[...document.querySelectorAll('.tour figure')],caps=[...document.querySelectorAll('.caps>div')],bars=[...document.querySelectorAll('.tour .bar b')],tn=document.getElementById('tn'),tour=document.querySelector('.tour');
 const pars=[...document.querySelectorAll('[data-par]')];
 function onScroll(){
- const y=scrollY,h=innerHeight;
+ const y=scrollY,h=innerHeight;hd.style.top=Math.max(0,pb.offsetHeight-y)+'px';
  hd.classList.toggle('s',y>h*.85 && !(y>tour.offsetTop-80&&y<tour.offsetTop+tour.offsetHeight-h));
  // passeio: cada foto sobe como uma cortina e dá zoom
  const r=tour.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(tour.offsetHeight-h)));const n=figs.length;
@@ -363,7 +363,8 @@ window.logoReady=new Promise(res=>{
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
   x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,sw,sh,0,0,W,H);
   const id=x.getImageData(0,0,W,H),d=id.data;const A=new Float32Array(W*H);
-  for(let i=0;i<W*H;i++){const r=d[i*4],b=d[i*4+2];A[i]=smooth(26,58,r-b)}
+  const V=new Float32Array(W*H);for(let i=0;i<W*H;i++)V[i]=d[i*4]-d[i*4+2];
+  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X;const v=(V[i]*4+V[i-1]+V[i+1]+V[i-W]+V[i+W])/8;A[i]=smooth(30,56,v)}
   // máscara (branco + alfa)
   for(let i=0;i<W*H;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=A[i]*255}
   x.putImageData(id,0,0);
@@ -382,7 +383,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const cv=document.getElementById('wall'),hero=document.querySelector('.hero');
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});}catch(e){hero.insertAdjacentHTML('afterbegin','<div class="fallbackwall"><span class="kb" style="width:180px;height:200px"></span></div>');throw e}
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();S.background=new THREE.Color(0x19a5c3);
 const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
 const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,9);
@@ -394,8 +395,8 @@ function wallTex(){const c=document.createElement('canvas');c.width=c.height=512
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);return t}
 const wallMat=new THREE.MeshStandardMaterial({color:0x17a3c1,roughness:.92,metalness:0,bumpMap:wallTex(),bumpScale:.6});
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(60,40),wallMat);S.add(wall);
-const amb=new THREE.HemisphereLight(0xdff8ff,0x0b5d70,1.25);S.add(amb);
-const spot=new THREE.SpotLight(0xfff2dc,260,40,.55,.85,1.6);spot.position.set(-2.5,4.5,6.5);spot.target.position.set(0,.6,0);S.add(spot,spot.target);
+const amb=new THREE.HemisphereLight(0xe8fbff,0x0b5d70,.75);S.add(amb);
+const spot=new THREE.SpotLight(0xfff2dc,120,40,.6,.9,1.6);spot.position.set(-2.5,4.5,6.5);spot.target.position.set(0,.6,0);S.add(spot,spot.target);
 spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.radius=6;spot.shadow.bias=-.0004;spot.shadow.blurSamples=16;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;wall.receiveShadow=true;
 const key=new THREE.DirectionalLight(0xffffff,.6);key.position.set(3,2,5);S.add(key);
@@ -425,11 +426,16 @@ Promise.all([logoReady,document.fonts.ready]).then(([L])=>{
   G.add(logoMesh);
  }
  wm=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.51),new THREE.MeshStandardMaterial({map:wordmark(),transparent:true,roughness:.6,metalness:0}));
- wm.position.set(0,-1.25,.06);wm.castShadow=true;wm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:wm.material.map,alphaTest:.4});G.add(wm);
+ wm.position.set(0,-1.25,.06);wm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:wm.material.map,alphaTest:.4});G.add(wm);
  fit();
 });
-function fit(){ // enquadra o logo no espaço acima do texto
- const mob=innerWidth<620;G.scale.setScalar(mob?.78:1);G.position.y=mob?1.05:.85}
+const hc=document.querySelector('.hcopy');
+function fit(){ // enquadra logo + letreiro entre o menu e o texto do hero
+ const H=hero.clientHeight,top=Math.max(96,H*.12),bot=hc.offsetTop-Math.max(24,H*.05);const avail=Math.max(120,bot-top);
+ const d=C.position.z-.1,vh=2*d*Math.tan(THREE.MathUtils.degToRad(C.fov/2)),px2w=vh/H;
+ const content=3.75,sc=Math.min(1.25,avail*px2w/content);G.scale.setScalar(sc);
+ const cy=(top+bot)/2;G.position.y=(H/2-cy)*px2w-(.375*sc)+.0;baseY=G.position.y}
+let baseY=0;
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 let gx=0,gy=0;addEventListener('deviceorientation',e=>{if(e.gamma!=null){gx=Math.max(-1,Math.min(1,e.gamma/30))*.5;gy=Math.max(-1,Math.min(1,(e.beta-45)/30))*.5}});
 const clk=new THREE.Clock();let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(hero);
@@ -438,7 +444,7 @@ addEventListener('resize',size);size();
  mx+=((tx||gx)-mx)*.05;my+=((ty||gy)-my)*.05;
  const sp=Math.min(1,scrollY/hero.clientHeight);
  // câmera: leve passeio diante da parede + afasta ao rolar
- C.position.set(mx*1.6+Math.sin(t*.25)*.12,-my*1.0+sp*.6,9+sp*3.5);C.lookAt(0,.4+sp*.4,0);
+ C.position.set(mx*1.2+Math.sin(t*.25)*.1,-my*.8+sp*.6,9+sp*3.5);C.lookAt(mx*.3,-my*.2+sp*.4,0);
  // o spot "varre" o dourado como luz de vitrine
  spot.position.x=-2.5+Math.sin(t*.35)*2.2+mx*4;spot.position.y=4.5+my*-2;
  if(logoMesh){logoMesh.rotation.y=mx*.18;logoMesh.rotation.x=my*.1}
