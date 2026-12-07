@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>H Concept Hair | Salão de Beleza no Tatuapé</title>
+<meta name="description" content="H Concept Hair, salão de beleza no Tatuapé (SP): corte, escova, coloração, loiros, cachos, tratamentos, manicure e pedicure. Nota 4,9 com 335 avaliações. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#0c0c0d;      /* fachada preta */
+ --ink2:#161618;
+ --paper:#f6f3ee;
+ --gold:#c9a36a;     /* dourado do convite */
+ --gold-l:#e6cfa3;
+ --mut:#8d8a85;
+ --line:rgba(255,255,255,.14);
+ --head:'Jost',system-ui,sans-serif;
+ --body:'Mulish',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:#ece9e4;background:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.pbar{position:relative;z-index:60;background:#000;color:#9a958d;font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid #222}.pbar a{color:#fff;text-decoration:underline}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+header{position:fixed;top:var(--pb,34px);left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,top .3s}
+header.s{background:rgba(10,10,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:block;width:150px;opacity:0;transition:opacity .5s}
+header.s .brand{opacity:1}
+.brand svg{display:block;width:100%;height:auto}
+.menu{display:flex;gap:30px}
+.menu a{font-family:var(--head);font-weight:400;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#d9d5cf;position:relative;padding:6px 0}
+.menu a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.menu a:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border-radius:2px;background:#f4f1ec;color:var(--ink);font-family:var(--head);font-weight:500;font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;position:relative;overflow:hidden;transition:transform .3s,background .3s}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(201,163,106,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s}
+.btn:hover{transform:translateY(-2px)}.btn:hover:before{transform:translateX(120%)}
+.btn.line{background:transparent;color:#f4f1ec;border:1px solid rgba(255,255,255,.4)}
+.btn.sm{height:42px;padding:0 20px;font-size:12px}
+.btn svg{width:18px;height:18px}
+
+/* HERO */
+.hero{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:540px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#1b1b1e 0%,#0c0c0d 62%)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:square;opacity:.16}
+.hstage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:90px 24px 70px}
+.hlogo{width:min(560px,78vw);max-height:38vh;will-change:transform;transition:transform .2s linear}
+.hlogo svg{display:block;margin:0 auto;width:100%;height:auto;max-height:38vh;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,255,255,.08))}
+.hlogo .st{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 2.4s cubic-bezier(.6,.1,.2,1) forwards;animation-delay:var(--d)}
+.hlogo .fl{opacity:0;animation:fadein 1.4s ease forwards;animation-delay:1.1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay}
+.htag{font-family:var(--head);font-weight:300;font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-l);margin-top:34px;opacity:0;animation:fadein 1.2s ease 1.8s forwards}
+.hsub{font-size:16px;color:#b5b0a8;max-width:520px;margin-top:12px;opacity:0;animation:fadein 1.2s ease 2.1s forwards}
+.hrow{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadein 1.2s ease 2.4s forwards}
+.stars{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:#cfcac2;opacity:0;animation:fadein 1.2s ease 2.6s forwards}
+.stars b{color:var(--gold);letter-spacing:2px;font-size:14px}
+.cue{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--head);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#77736d}
+.cue i{width:1px;height:30px;background:linear-gradient(#aaa,transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{position:relative;padding:120px 0}
+.label{display:inline-flex;align-items:center;gap:14px;font-family:var(--head);font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.label:before{content:"";width:34px;height:1px;background:currentColor}
+h2{font-family:var(--head);font-weight:300;font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.1;margin-top:16px;letter-spacing:.01em;color:#f4f1ec}
+h2 em{font-style:normal;color:var(--gold-l)}
+.lead{font-size:17px;color:#a8a39b;max-width:580px;margin-top:18px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* PASSEIO */
+.tour{padding:0;height:420vh;background:#0a0a0b}
+.tsticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.32) saturate(.8);transition:background-image .8s}
+.tin{position:relative;height:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;width:min(1180px,calc(100% - 48px));margin:0 auto;padding-top:60px}
+.tframe{position:relative;aspect-ratio:4/5;max-height:72vh;justify-self:center;width:100%}
+.tframe .ph{position:absolute;inset:0;overflow:hidden;border-radius:6px}
+.tframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.tframe img.on{opacity:1;transform:scale(1)}
+.tframe svg.fr{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);overflow:visible;pointer-events:none}
+.tframe svg.fr path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:.85}
+.tsteps{position:relative;height:300px}
+.tstep{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.tstep.on{opacity:1;transform:none}
+.tstep .n{font-family:var(--head);font-weight:200;font-size:64px;line-height:1;color:var(--gold)}
+.tstep h3{font-family:var(--head);font-weight:300;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;color:#fff;margin-top:14px}
+.tstep p{color:#b3ada5;margin-top:14px;max-width:440px}
+.tdots{display:flex;gap:10px;margin-top:28px}
+.tdots i{width:28px;height:2px;background:rgba(255,255,255,.2);transition:background .4s,width .4s}
+.tdots i.on{background:var(--gold);width:48px}
+
+/* SERVIÇOS */
+.svc{background:var(--paper);color:var(--ink)}
+.svc h2{color:var(--ink)}.svc h2 em{color:#a07c45}.svc .lead{color:#6b675f}.svc .label{color:#a07c45}
+.svwrap{display:grid;grid-template-columns:1fr 430px;gap:64px;margin-top:56px;align-items:start}
+.svlist{border-top:1px solid rgba(0,0,0,.12)}
+.sv{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:baseline;padding:24px 6px;border-bottom:1px solid rgba(0,0,0,.12);cursor:default;transition:background .3s,padding .3s}
+.sv b{font-family:var(--head);font-weight:300;color:#a07c45;font-size:15px;letter-spacing:.1em}
+.sv h3{font-family:var(--head);font-weight:400;font-size:1.5rem;line-height:1.2;letter-spacing:.01em}
+.sv p{grid-column:2/4;color:#6b675f;font-size:15px;margin-top:-6px}
+.sv span{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a07c45;opacity:0;transform:translateX(-8px);transition:.3s}
+.sv:hover,.sv.on{background:#fff;padding-left:16px}
+.sv:hover span,.sv.on span{opacity:1;transform:none}
+.svpic{position:sticky;top:120px;aspect-ratio:4/5;overflow:hidden;background:var(--ink);border-radius:4px;box-shadow:0 40px 70px -40px rgba(0,0,0,.55)}
+.svpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s,transform 1.2s}
+.svpic img.on{opacity:1;transform:none}
+.svpic:after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.5);border-radius:3px;pointer-events:none}
+.svpic figcaption{position:absolute;left:26px;bottom:26px;z-index:2;font-family:var(--head);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:7px 12px}
+
+/* EQUIPE */
+.team{background:#0c0c0d}
+.tgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.tphoto{position:relative}
+.tphoto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(.15) contrast(1.05)}
+.tphoto:before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid rgba(201,163,106,.6);border-radius:4px;z-index:-0}
+.tphoto img{position:relative;z-index:1}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.names div{padding:20px 0;border-bottom:1px solid var(--line)}
+.names div:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+.names div:nth-child(even){padding-left:24px}
+.names h4{font-family:var(--head);font-weight:400;font-size:1.25rem;color:#fff;letter-spacing:.02em}
+.names p{font-size:14px;color:#9c978f}
+blockquote.big{font-family:var(--head);font-weight:300;font-size:1.35rem;line-height:1.55;color:#e9e4dc;margin-top:34px;padding-left:22px;border-left:1px solid var(--gold)}
+blockquote.big small{display:block;font-family:var(--body);font-size:13px;color:var(--gold);margin-top:10px;letter-spacing:.04em}
+
+/* GALERIA de unhas e cabelos */
+.works{background:#111113;overflow:hidden}
+.strip{display:flex;gap:18px;margin-top:56px;will-change:transform}
+.strip figure{flex:0 0 auto;width:300px;aspect-ratio:3/4;border-radius:4px;overflow:hidden;position:relative}
+.strip figure img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--head);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* DEPOIMENTOS */
+.rev{background:var(--paper);color:var(--ink)}
+.rev h2{color:var(--ink)}.rev .label{color:#a07c45}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.score{display:flex;align-items:baseline;gap:14px}
+.score strong{font-family:var(--head);font-weight:200;font-size:84px;line-height:1}
+.score span{color:#6b675f;font-size:14px}.score b{color:#a07c45;letter-spacing:3px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(0,0,0,.12)}
+.rcard{padding:34px 30px 34px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.rcard+.rcard{padding-left:30px;border-left:1px solid rgba(0,0,0,.12)}
+.rcard:nth-child(4){padding-left:0;border-left:0}
+.rcard b{color:#a07c45;letter-spacing:3px;font-size:13px}
+.rcard p{font-size:16px;margin-top:12px;color:#2b2925}
+.rcard h4{font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-top:16px;color:#6b675f}
+
+/* VISITE */
+.visit{background:#0c0c0d}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.info{margin-top:34px;border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.info dt{font-family:var(--head);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.info dd{color:#ddd8d0}
+.map{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;filter:grayscale(1) invert(.92) contrast(.9)}
+.map iframe{width:100%;height:100%;border:0}
+.cta{text-align:center;padding:130px 0 120px;background:radial-gradient(ellipse at 50% 100%,#1e1c19 0%,#0c0c0d 65%)}
+.cta .clogo{width:min(320px,70vw);margin:0 auto 34px}
+.cta .clogo svg{width:100%;height:auto}
+footer{background:#000;color:#6f6b65;font-size:13px;padding:28px 0;text-align:center;border-top:1px solid #1c1c1c}
+footer a{color:#b7b2aa}
+.wf{position:fixed;right:20px;bottom:20px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .3s}
+.wf:hover{transform:scale(1.07)}.wf svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:900px){
+ .menu{display:none}
+ section{padding:84px 0}
+ .tin{grid-template-columns:1fr;gap:26px;padding-top:90px;align-content:center}
+ .tframe{max-height:46vh;aspect-ratio:4/4.4;width:auto;height:46vh}
+ .tsteps{height:220px}
+ .tstep .n{font-size:40px}
+ .svwrap,.tgrid,.vgrid{grid-template-columns:1fr;gap:44px}
+ .svpic{position:relative;top:0;aspect-ratio:4/3.4}
+ .svwrap .svpic{order:-1}
+ .rgrid{grid-template-columns:1fr}
+ .rcard,.rcard+.rcard{padding:28px 0;border-left:0}
+ .strip figure{width:230px}
+ .hlogo{width:min(440px,86vw)}
+}
+@media (max-height:600px) and (min-width:901px){.hlogo{width:min(440px,60vw)}.hlogo svg{max-height:31vh}.cue{display:none}.htag{margin-top:20px}.hsub{display:none}.hrow{margin-top:18px}.stars{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.hlogo .st{animation:none;stroke-dashoffset:0}.hlogo .fl,.htag,.hsub,.hrow,.stars{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar">Prévia criada pela <a href="https://kloudbrasil.com" target="_blank" rel="noopener">Kloud Agência Digital</a> para o H Concept Hair · fotos e avaliações do Google</div>
+<header id="hd"><div class="wrap nav">
+ <a class="brand" href="#top" aria-label="H Concept Hair"><svg viewBox="12 6 372 178" role="img" aria-label="H Concept Hair"><path fill="#fff" d="M18.07,129.56L18.20,130.43L18.65,131.19L21.20,133.58L23.61,135.54L27.33,138.14L43.70,149.13L47.82,151.83L51.68,154.23L52.98,154.96L54.35,155.58L56.50,156.34L58.33,156.87L61.60,157.54L63.68,157.75L65.12,157.76L67.73,157.57L69.87,157.23L71.93,156.68L73.38,156.09L74.69,155.36L76.34,154.05L77.59,152.70L78.74,150.98L79.47,149.55L80.29,147.49L80.81,145.79L81.39,143.28L82.27,137.33L83.49,126.86L132.03,125.60L130.75,132.41L127.00,153.56L125.46,163.80L124.83,168.64L124.40,172.97L124.26,175.21L124.26,177.37L124.44,180.81L124.60,181.34L124.96,181.77L125.45,182.04L125.94,182.10L126.35,182.02L126.78,181.77L127.10,181.40L127.27,180.95L127.53,176.62L127.91,173.86L131.79,154.40L135.71,132.36L137.02,125.49L204.17,123.96L236.53,123.37L272.28,122.84L308.05,121.89L341.68,121.18L345.34,121.07L345.40,121.00L345.33,120.93L308.04,121.18L272.28,120.80L242.79,120.82L169.05,121.14L137.86,121.40L140.19,110.02L142.06,100.20L143.94,89.35L145.89,76.20L150.51,51.20L152.99,36.84L155.01,24.34L156.08,14.49L156.42,11.00L156.33,10.92L156.25,10.98L153.17,24.02L150.45,37.63L145.80,62.61L143.84,72.11L143.09,75.63L139.83,88.64L136.93,102.89L134.18,115.25L132.88,121.45L83.99,121.75L87.19,88.79L89.79,58.36L91.05,45.84L91.79,36.85L91.99,33.21L92.16,27.13L92.27,10.00L92.18,9.58L91.91,9.18L91.54,8.96L91.11,8.90L90.70,9.01L90.39,9.22L90.15,9.58L90.07,9.95L89.88,22.97L89.72,29.13L89.44,34.94L88.84,42.02L86.92,58.00L82.82,90.18L81.14,104.53L79.25,121.80L66.66,121.90L53.50,121.87L41.53,121.94L33.90,122.11L29.88,122.33L27.97,122.51L25.21,122.95L22.97,123.57L21.34,124.27L20.24,124.95L19.32,125.64L18.55,126.05L17.91,126.75L17.59,127.64L17.64,128.59L18.07,129.56ZM78.69,126.96L77.18,138.75L76.61,142.33L75.91,145.24L75.47,146.50L74.78,148.09L74.05,149.31L73.26,150.26L72.34,151.06L71.28,151.70L69.94,152.20L68.33,152.57L66.61,152.80L64.94,152.90L62.84,152.80L60.11,152.30L58.48,151.85L56.52,151.20L54.57,150.29L48.60,146.54L35.47,137.72L27.41,132.50L25.03,130.77L22.98,129.01L24.04,128.43L25.30,128.01L26.18,127.81L28.58,127.46L32.03,127.24L38.85,127.11L56.72,127.23L63.32,127.20L78.69,126.96Z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M80.67,29.33 L25.67,35.67 Q17.33,36.67 16.67,43.67 L25.00,112.67 M144.67,21.33 L108.67,25.67 M160.67,53.33 L167.67,111.67 M139.33,164.33 L169.67,160.33 Q172.67,160.00 172.67,156.67 L171.00,137.67 M115.33,167.33 L37.33,176.00 Q32.33,176.33 32.00,172.00 L29.67,150.00"/><path transform="scale(0.33333)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M598.17,340.09A46.5,46.5 0 1 1 598.17,263.91 M702.00,302.00A46.5,46.5 0 1 1 609.00,302.00A46.5,46.5 0 1 1 702.00,302.00Z M720,349.5 L720,255.5 M720,290 A35,35 0 0 1 790,290 L790,349.5 M881.17,340.09A46.5,46.5 0 1 1 881.17,263.91 M971.60,329.63A44,47 0 1 1 979.46,294.65 M892.00,295 L979.46,295 M997,349.5 L997,255.5 L1035,255.5 A30.25,30.25 0 0 1 1035,316 L997,316 M1072,255.5 L1141,255.5 M1106.5,255.5 L1106.5,349.5 M552.5,396 L552.5,488 M626,396 L626,488 M552.5,440 L626,440 M647,402 C657,394 672,393 684,396 C702,401 711.5,412 711.5,428 L711.5,488 M711.5,436 C700,431 690,430 676,431 C655,433 643,445 643,461 C643,478 656,488 674,488 C692,488 705,481 711.5,472 M732.5,396 L732.5,488 M753,488 L753,396.5 L793,396.5 C810,396.5 820,410 820,425.5 C820,442 808,454 792,454 L753,454 M786,454 C796,462 802,476 808,483 C812,487 817,488 823,488"/></svg></a>
+ <nav class="menu"><a href="#salao">O salão</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a></nav>
+ <a class="btn sm" href="https://wa.me/5511915953821?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a>
+</div></header>
+
+<section class="hero" id="top">
+ <svg id="lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div class="hstage">
+  <div class="hlogo" id="hlogo"><svg viewBox="12 6 372 178" role="img" aria-label="H Concept Hair"><path class="st" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M80.67,29.33 L25.67,35.67 Q17.33,36.67 16.67,43.67 L25.00,112.67"/><path class="st" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M144.67,21.33 L108.67,25.67"/><path class="st" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M160.67,53.33 L167.67,111.67"/><path class="st" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M139.33,164.33 L169.67,160.33 Q172.67,160.00 172.67,156.67 L171.00,137.67"/><path class="st" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M115.33,167.33 L37.33,176.00 Q32.33,176.33 32.00,172.00 L29.67,150.00"/><path class="fl" fill="#fff" d="M18.07,129.56L18.20,130.43L18.65,131.19L21.20,133.58L23.61,135.54L27.33,138.14L43.70,149.13L47.82,151.83L51.68,154.23L52.98,154.96L54.35,155.58L56.50,156.34L58.33,156.87L61.60,157.54L63.68,157.75L65.12,157.76L67.73,157.57L69.87,157.23L71.93,156.68L73.38,156.09L74.69,155.36L76.34,154.05L77.59,152.70L78.74,150.98L79.47,149.55L80.29,147.49L80.81,145.79L81.39,143.28L82.27,137.33L83.49,126.86L132.03,125.60L130.75,132.41L127.00,153.56L125.46,163.80L124.83,168.64L124.40,172.97L124.26,175.21L124.26,177.37L124.44,180.81L124.60,181.34L124.96,181.77L125.45,182.04L125.94,182.10L126.35,182.02L126.78,181.77L127.10,181.40L127.27,180.95L127.53,176.62L127.91,173.86L131.79,154.40L135.71,132.36L137.02,125.49L204.17,123.96L236.53,123.37L272.28,122.84L308.05,121.89L341.68,121.18L345.34,121.07L345.40,121.00L345.33,120.93L308.04,121.18L272.28,120.80L242.79,120.82L169.05,121.14L137.86,121.40L140.19,110.02L142.06,100.20L143.94,89.35L145.89,76.20L150.51,51.20L152.99,36.84L155.01,24.34L156.08,14.49L156.42,11.00L156.33,10.92L156.25,10.98L153.17,24.02L150.45,37.63L145.80,62.61L143.84,72.11L143.09,75.63L139.83,88.64L136.93,102.89L134.18,115.25L132.88,121.45L83.99,121.75L87.19,88.79L89.79,58.36L91.05,45.84L91.79,36.85L91.99,33.21L92.16,27.13L92.27,10.00L92.18,9.58L91.91,9.18L91.54,8.96L91.11,8.90L90.70,9.01L90.39,9.22L90.15,9.58L90.07,9.95L89.88,22.97L89.72,29.13L89.44,34.94L88.84,42.02L86.92,58.00L82.82,90.18L81.14,104.53L79.25,121.80L66.66,121.90L53.50,121.87L41.53,121.94L33.90,122.11L29.88,122.33L27.97,122.51L25.21,122.95L22.97,123.57L21.34,124.27L20.24,124.95L19.32,125.64L18.55,126.05L17.91,126.75L17.59,127.64L17.64,128.59L18.07,129.56ZM78.69,126.96L77.18,138.75L76.61,142.33L75.91,145.24L75.47,146.50L74.78,148.09L74.05,149.31L73.26,150.26L72.34,151.06L71.28,151.70L69.94,152.20L68.33,152.57L66.61,152.80L64.94,152.90L62.84,152.80L60.11,152.30L58.48,151.85L56.52,151.20L54.57,150.29L48.60,146.54L35.47,137.72L27.41,132.50L25.03,130.77L22.98,129.01L24.04,128.43L25.30,128.01L26.18,127.81L28.58,127.46L32.03,127.24L38.85,127.11L56.72,127.23L63.32,127.20L78.69,126.96Z"/><g transform="scale(0.33333)"><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M598.17,340.09A46.5,46.5 0 1 1 598.17,263.91"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M702.00,302.00A46.5,46.5 0 1 1 609.00,302.00A46.5,46.5 0 1 1 702.00,302.00Z"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M720,349.5 L720,255.5"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M720,290 A35,35 0 0 1 790,290 L790,349.5"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M881.17,340.09A46.5,46.5 0 1 1 881.17,263.91"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M971.60,329.63A44,47 0 1 1 979.46,294.65"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M892.00,295 L979.46,295"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M997,349.5 L997,255.5 L1035,255.5 A30.25,30.25 0 0 1 1035,316 L997,316"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M1072,255.5 L1141,255.5"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M1106.5,255.5 L1106.5,349.5"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M552.5,396 L552.5,488"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M626,396 L626,488"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M552.5,440 L626,440"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M647,402 C657,394 672,393 684,396 C702,401 711.5,412 711.5,428 L711.5,488"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M711.5,436 C700,431 690,430 676,431 C655,433 643,445 643,461 C643,478 656,488 674,488 C692,488 705,481 711.5,472"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M732.5,396 L732.5,488"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M753,488 L753,396.5 L793,396.5 C810,396.5 820,410 820,425.5 C820,442 808,454 792,454 L753,454"/><path class="st" fill="none" stroke="#fff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="M786,454 C796,462 802,476 808,483 C812,487 817,488 823,488"/></g></svg></div>
+  <div class="htag">Salão de beleza · Tatuapé</div>
+  <p class="hsub">Corte, cor, loiros, cachos e unhas em um espaço pensado para você se sentir em casa.</p>
+  <div class="hrow"><a class="btn" href="https://wa.me/5511915953821?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar horário</a><a class="btn line" href="#salao">Conhecer o salão</a></div>
+  <div class="stars"><b>★★★★★</b> 4,9 no Google · 335 avaliações</div>
+ </div>
+ <div class="cue"><i></i>role</div>
+</section>
+
+<section class="tour" id="salao">
+ <div class="tsticky">
+  <div class="tbg" id="tbg"></div>
+  <div class="tin">
+   <div class="tframe">
+    <div class="ph" id="tph">
+     <img class="on" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QKqPvEv5APoSHOA5zWUDYIE5eHiI6Czzepci_N95xbigzrpfOH5ns8E1EdfZ9j_MYv-CoB4Hu3oIxOrRHHlkDg5t--E5rD1VkeoS3R-zqRMvyAgOIEhrz55FSaCEF1KvkvOYQ=w1600" alt="Fachada do H Concept Hair na Rua Cantagalo">
+     <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rnvu4TGgWwcxfhHwhRdID7m4VPz-tb3WuRGutiTeFvRDlArCGQIMO7s-yRyf_GpRdd8re6__K_2xUGX1f2y-Zzw5nwRdd8jSSR9ZyVIcftBxzu79rl1d6pNBHVD1PA096jPcJejQ=w1600" alt="Salão com espelhos iluminados">
+     <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SU8QCa0TU9gY6UDSk5jW1l6wrRo7FproZ6GWcASJhsTogdtEzxqFmxGVU7UaENHob9jZ_3tUacQneQydxxv5ObvJIHXJ7AqpuuaA_icXBwIcWys5FMc-o7SPfL7lJS7zj0-Mrs=w1600" alt="Ambiente do salão">
+     <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcZkHefvvpYhJVJbgPTBH_D8NFBjhAlVQBbb2f96LdDaF3Tmzf1S__Kz9MrJeChm5m2_sB9W4dLcxAGRxhf9S36OL-AKeXcMBUrS3iKddMUjG34-MZAhm8UaIoLlgIPaoObUyj60DKlc98=w1600" alt="Atendimento no espelho">
+    </div>
+    <svg class="fr" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path id="frp" vector-effect="non-scaling-stroke" d="M44,2 L8,4.5 Q2,5 2.4,11 L5,58 M58,1 L90,0 M96,14 L99,70 M98,104 Q99,121 92,121.5 L60,123 M42,124 L10,125 Q4,125.4 3.6,119 L2.6,96"/></svg>
+   </div>
+   <div>
+    <span class="label">O salão</span>
+    <div class="tsteps">
+     <div class="tstep on"><div class="n">01</div><h3>Na Rua Cantagalo, no coração do Tatuapé</h3><p>A fachada preta com o traço do H é fácil de achar: são 335 avaliações e nota 4,9 de quem já passou por aqui.</p></div>
+     <div class="tstep"><div class="n">02</div><h3>Espelhos iluminados e luz de estúdio</h3><p>Um salão claro e amplo, com cada bancada preparada para corte, escova e coloração com precisão.</p></div>
+     <div class="tstep"><div class="n">03</div><h3>Um espaço lindo e aconchegante</h3><p>"O espaço é lindo, muito agradável e aconchegante." É assim que as clientes descrevem a experiência.</p></div>
+     <div class="tstep"><div class="n">04</div><h3>Atenção do começo ao fim</h3><p>Diagnóstico, cuidado com o fio e orientação para manter o resultado em casa.</p></div>
+    </div>
+    <div class="tdots" id="tdots"><i class="on"></i><i></i><i></i><i></i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="svc" id="servicos">
+ <div class="wrap">
+  <span class="label rv">Serviços</span>
+  <h2 class="rv d1">Do corte ao <em>loiro perfeito</em></h2>
+  <p class="lead rv d2">Cabelo e unhas no mesmo lugar, com profissionais especializados em cada etapa.</p>
+  <div class="svwrap">
+   <div class="svlist" id="svlist">
+    <div class="sv on rv" data-i="0"><b>01</b><h3>Corte e escova</h3><span>agendar</span><p>Cortes femininos e masculinos, escova e finalização.</p></div>
+    <div class="sv rv" data-i="1"><b>02</b><h3>Coloração e loiros</h3><p>Mechas, iluminação, tonalização e loiros com cuidado com o fio.</p><span>agendar</span></div>
+    <div class="sv rv" data-i="2"><b>03</b><h3>Cachos</h3><p>Corte e finalização que valorizam a curvatura natural.</p><span>agendar</span></div>
+    <div class="sv rv" data-i="3"><b>04</b><h3>Tratamentos</h3><p>Hidratação, nutrição e reconstrução sob medida.</p><span>agendar</span></div>
+    <div class="sv rv" data-i="4"><b>05</b><h3>Manicure e pedicure</h3><p>Esmaltação, francesinha e nail art com acabamento impecável.</p><span>agendar</span></div>
+   </div>
+   <figure class="svpic rv" id="svpic">
+    <img class="on" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q81Dk9XviZT9FRYGYp39jhHEi1FTaSaSlqdfRW4bAlH7F9Q-WFQ0Qgag2fIPlrWBaeQK3eNtyknqW1i_LK-E2yP5F8WvWo7a7LMFXPak9gr4kpZjk5YBJNQz0xm-7viam193Li=w1000" alt="Corte e escova">
+    <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfolTM1ikQ3P6KESr0hq4JKxg16-WHaHBUQ9SzrDMUseBUWn5SkKZSbIsiLL_FL4OVTvZ9JS02_q9YPwzubrbxV2To9ulDKQWpzWL5XTVFdQurL31X6OakyixqM2DBAIYkpRgztnNzVQOfS=w1000" alt="Loiro">
+    <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLc0YEIZNKZBqttsJHrPHcimsPX6GfpwTiky3rtAf0IHTnhLdlefu7jO_gQJv1CiFViVd1R7JWRMueHGsx_yZohBv8EdXjYgGcB7bn9j8C1ZRU5_5FIyGkmG-MG2lIaFX2Uuwb6w=w1000" alt="Cachos">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rnvu4TGgWwcxfhHwhRdID7m4VPz-tb3WuRGutiTeFvRDlArCGQIMO7s-yRyf_GpRdd8re6__K_2xUGX1f2y-Zzw5nwRdd8jSSR9ZyVIcftBxzu79rl1d6pNBHVD1PA096jPcJejQ=w1000" alt="Tratamentos">
+    <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLecFBhpJb8huq2Mq414xxUvy974zEZmumPmFaNe5xsVcaEy3o7oIKRqxS5v9q9f51dZfWhkXnLi4LRt6PPEimntKYOwEYX2vDTwAdWBx-3ZyOdJuxMxNY2TFeTBzOwnYEZvap6C=w1000" alt="Unhas">
+    <figcaption id="svcap">Corte e escova</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="team" id="equipe">
+ <div class="wrap tgrid">
+  <div class="tphoto rv"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QW6vJvKWKFcA7W4Xi_yQ119r6rHrM1LgSscjBBXtre0IageYMCZP9h7N0Bp4XzMNVyarwsEqsQncARIsPUoZ_x9BsnC_Ee1QHYanNMmYuCvgmYI_LyBITKQec5C1hJYS9xTOUD=w1200" alt="Henry, do H Concept Hair"></div>
+  <div>
+   <span class="label rv">Equipe</span>
+   <h2 class="rv d1">O H é de <em>Henry</em></h2>
+   <p class="lead rv d2">À frente do salão, Henry lidera uma equipe que as clientes citam pelo nome nas avaliações.</p>
+   <div class="names rv d2">
+    <div><h4>Henry</h4><p>Cabeleireiro e fundador</p></div>
+    <div><h4>Val</h4><p>Coloração e loiros</p></div>
+    <div><h4>Gabriel</h4><p>Cabeleireiro</p></div>
+    <div><h4>Heidy Lopes</h4><p>Manicure e pedicure</p></div>
+   </div>
+   <blockquote class="big rv d3">Saí de Curitiba duas vezes para fazer meu cabelo com o Henry, não abro mão e não troco por nada!<small>Gabriela T., no Google</small></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="works" id="trabalhos">
+ <div class="wrap">
+  <span class="label rv">Trabalhos</span>
+  <h2 class="rv d1">Feito aqui, <em>com assinatura</em></h2>
+ </div>
+ <div class="strip" id="strip">
+  <figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfolTM1ikQ3P6KESr0hq4JKxg16-WHaHBUQ9SzrDMUseBUWn5SkKZSbIsiLL_FL4OVTvZ9JS02_q9YPwzubrbxV2To9ulDKQWpzWL5XTVFdQurL31X6OakyixqM2DBAIYkpRgztnNzVQOfS=w700" alt="Loiro" loading="lazy"><figcaption>Loiro</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Si1NDYxR4dOp-1Pclbz2CExR6QUDQwKtpt6MukMgwDgI2SAo3zyjo5tPLb3E4-kV6Kj1wm_8l8oxShGUjIjCfgl7QhMH11qJl3xgAzSe79edqlhqZ3GqP_RkUJlt3b9qdt9Vxv=w700" alt="Nail art" loading="lazy"><figcaption>Nail art</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLc0YEIZNKZBqttsJHrPHcimsPX6GfpwTiky3rtAf0IHTnhLdlefu7jO_gQJv1CiFViVd1R7JWRMueHGsx_yZohBv8EdXjYgGcB7bn9j8C1ZRU5_5FIyGkmG-MG2lIaFX2Uuwb6w=w700" alt="Cachos" loading="lazy"><figcaption>Cachos</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLecFBhpJb8huq2Mq414xxUvy974zEZmumPmFaNe5xsVcaEy3o7oIKRqxS5v9q9f51dZfWhkXnLi4LRt6PPEimntKYOwEYX2vDTwAdWBx-3ZyOdJuxMxNY2TFeTBzOwnYEZvap6C=w700" alt="Esmaltação" loading="lazy"><figcaption>Esmaltação</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q81Dk9XviZT9FRYGYp39jhHEi1FTaSaSlqdfRW4bAlH7F9Q-WFQ0Qgag2fIPlrWBaeQK3eNtyknqW1i_LK-E2yP5F8WvWo7a7LMFXPak9gr4kpZjk5YBJNQz0xm-7viam193Li=w700" alt="Escova" loading="lazy"><figcaption>Escova</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfgx71eoUv-JXMSJrkL5DJrjKs9s6ynSSpl6V0enyrdzCl7wMNDUnKPozFGLTfpujKeoYGaMijYz5q5yPO2SoZe7--K2IWqmHdYBzBuFoi_TZEU465BGE_5JgmDKBqZOK3P4_QQDEFiujY=w700" alt="Unhas" loading="lazy"><figcaption>Unhas</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcZkHefvvpYhJVJbgPTBH_D8NFBjhAlVQBbb2f96LdDaF3Tmzf1S__Kz9MrJeChm5m2_sB9W4dLcxAGRxhf9S36OL-AKeXcMBUrS3iKddMUjG34-MZAhm8UaIoLlgIPaoObUyj60DKlc98=w700" alt="Ondas" loading="lazy"><figcaption>Ondas</figcaption></figure>
+ </div>
+</section>
+
+<section class="rev" id="avaliacoes">
+ <div class="wrap">
+  <div class="rhead">
+   <div><span class="label rv">Avaliações</span><h2 class="rv d1">Quem vem, volta</h2></div>
+   <div class="score rv d2"><strong>4,9</strong><div><b>★★★★★</b><br><span>335 avaliações no Google</span></div></div>
+  </div>
+  <div class="rgrid">
+   <div class="rcard rv"><b>★★★★★</b><p>Fui muito bem recebida no salão e adorei a experiência. Todos foram muito atenciosos e cuidadosos. O espaço é lindo e aconchegante.</p><h4>Tatiane F.</h4></div>
+   <div class="rcard rv d1"><b>★★★★★</b><p>Meu cabelo ficou muito melhor que eu esperava, um loiro perfeito! Obrigada à maravilhosa Val e ao Gabriel, que atendeu minha filha.</p><h4>Cida F.</h4></div>
+   <div class="rcard rv d2"><b>★★★★★</b><p>Sempre que vou ao salão, sou muito bem recebida! Sem palavras para o Gabriel: atencioso, educado e ótimo cabeleireiro.</p><h4>Celia S.</h4></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visite">
+ <div class="wrap vgrid">
+  <div>
+   <span class="label rv">Visite</span>
+   <h2 class="rv d1">Rua Cantagalo, <em>1151</em></h2>
+   <dl class="info rv d2">
+    <div><dt>Endereço</dt><dd>R. Cantagalo, 1151 · Tatuapé, São Paulo · SP</dd></div>
+    <div><dt>Horário</dt><dd>Terça a sábado, das 9h às 19h</dd></div>
+    <div><dt>WhatsApp</dt><dd>(11) 91595-3821</dd></div>
+   </dl>
+   <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap" class="rv d3"><a class="btn" href="https://wa.me/5511915953821?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=H+Concept+Hair+Rua+Cantagalo+1151+Tatuape" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+  <div class="map rv d2"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=H%20Concept%20Hair%2C%20R.%20Cantagalo%2C%201151%20-%20Tatuap%C3%A9&z=16&output=embed"></iframe></div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <div class="clogo rv"><svg viewBox="12 6 372 178" role="img" aria-label="H Concept Hair"><path fill="#fff" d="M18.07,129.56L18.20,130.43L18.65,131.19L21.20,133.58L23.61,135.54L27.33,138.14L43.70,149.13L47.82,151.83L51.68,154.23L52.98,154.96L54.35,155.58L56.50,156.34L58.33,156.87L61.60,157.54L63.68,157.75L65.12,157.76L67.73,157.57L69.87,157.23L71.93,156.68L73.38,156.09L74.69,155.36L76.34,154.05L77.59,152.70L78.74,150.98L79.47,149.55L80.29,147.49L80.81,145.79L81.39,143.28L82.27,137.33L83.49,126.86L132.03,125.60L130.75,132.41L127.00,153.56L125.46,163.80L124.83,168.64L124.40,172.97L124.26,175.21L124.26,177.37L124.44,180.81L124.60,181.34L124.96,181.77L125.45,182.04L125.94,182.10L126.35,182.02L126.78,181.77L127.10,181.40L127.27,180.95L127.53,176.62L127.91,173.86L131.79,154.40L135.71,132.36L137.02,125.49L204.17,123.96L236.53,123.37L272.28,122.84L308.05,121.89L341.68,121.18L345.34,121.07L345.40,121.00L345.33,120.93L308.04,121.18L272.28,120.80L242.79,120.82L169.05,121.14L137.86,121.40L140.19,110.02L142.06,100.20L143.94,89.35L145.89,76.20L150.51,51.20L152.99,36.84L155.01,24.34L156.08,14.49L156.42,11.00L156.33,10.92L156.25,10.98L153.17,24.02L150.45,37.63L145.80,62.61L143.84,72.11L143.09,75.63L139.83,88.64L136.93,102.89L134.18,115.25L132.88,121.45L83.99,121.75L87.19,88.79L89.79,58.36L91.05,45.84L91.79,36.85L91.99,33.21L92.16,27.13L92.27,10.00L92.18,9.58L91.91,9.18L91.54,8.96L91.11,8.90L90.70,9.01L90.39,9.22L90.15,9.58L90.07,9.95L89.88,22.97L89.72,29.13L89.44,34.94L88.84,42.02L86.92,58.00L82.82,90.18L81.14,104.53L79.25,121.80L66.66,121.90L53.50,121.87L41.53,121.94L33.90,122.11L29.88,122.33L27.97,122.51L25.21,122.95L22.97,123.57L21.34,124.27L20.24,124.95L19.32,125.64L18.55,126.05L17.91,126.75L17.59,127.64L17.64,128.59L18.07,129.56ZM78.69,126.96L77.18,138.75L76.61,142.33L75.91,145.24L75.47,146.50L74.78,148.09L74.05,149.31L73.26,150.26L72.34,151.06L71.28,151.70L69.94,152.20L68.33,152.57L66.61,152.80L64.94,152.90L62.84,152.80L60.11,152.30L58.48,151.85L56.52,151.20L54.57,150.29L48.60,146.54L35.47,137.72L27.41,132.50L25.03,130.77L22.98,129.01L24.04,128.43L25.30,128.01L26.18,127.81L28.58,127.46L32.03,127.24L38.85,127.11L56.72,127.23L63.32,127.20L78.69,126.96Z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M80.67,29.33 L25.67,35.67 Q17.33,36.67 16.67,43.67 L25.00,112.67 M144.67,21.33 L108.67,25.67 M160.67,53.33 L167.67,111.67 M139.33,164.33 L169.67,160.33 Q172.67,160.00 172.67,156.67 L171.00,137.67 M115.33,167.33 L37.33,176.00 Q32.33,176.33 32.00,172.00 L29.67,150.00"/><path transform="scale(0.33333)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M598.17,340.09A46.5,46.5 0 1 1 598.17,263.91 M702.00,302.00A46.5,46.5 0 1 1 609.00,302.00A46.5,46.5 0 1 1 702.00,302.00Z M720,349.5 L720,255.5 M720,290 A35,35 0 0 1 790,290 L790,349.5 M881.17,340.09A46.5,46.5 0 1 1 881.17,263.91 M971.60,329.63A44,47 0 1 1 979.46,294.65 M892.00,295 L979.46,295 M997,349.5 L997,255.5 L1035,255.5 A30.25,30.25 0 0 1 1035,316 L997,316 M1072,255.5 L1141,255.5 M1106.5,255.5 L1106.5,349.5 M552.5,396 L552.5,488 M626,396 L626,488 M552.5,440 L626,440 M647,402 C657,394 672,393 684,396 C702,401 711.5,412 711.5,428 L711.5,488 M711.5,436 C700,431 690,430 676,431 C655,433 643,445 643,461 C643,478 656,488 674,488 C692,488 705,481 711.5,472 M732.5,396 L732.5,488 M753,488 L753,396.5 L793,396.5 C810,396.5 820,410 820,425.5 C820,442 808,454 792,454 L753,454 M786,454 C796,462 802,476 808,483 C812,487 817,488 823,488"/></svg></div>
+  <h2 class="rv d1">Seu próximo horário <em>começa aqui</em></h2>
+  <p class="lead rv d2" style="margin:16px auto 0">Fale com a gente pelo WhatsApp e escolha o melhor dia.</p>
+  <div class="rv d3" style="margin-top:30px"><a class="btn" href="https://wa.me/5511915953821?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar agora</a></div>
+ </div>
+</section>
+
+<footer>H Concept Hair · R. Cantagalo, 1151 · Tatuapé, São Paulo · Site por <a href="https://kloudbrasil.com" target="_blank" rel="noopener">Kloud Agência Digital</a></footer>
+<a class="wf" href="https://wa.me/5511915953821?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+ const pb=document.getElementById('pbar'),hd=document.getElementById('hd');
+ const setpb=()=>{document.documentElement.style.setProperty('--pb',pb.offsetHeight+'px')};setpb();addEventListener('resize',setpb);
+ const onS=()=>{hd.classList.toggle('s',scrollY>innerHeight*.6);hd.style.top=Math.max(0,pb.offsetHeight-scrollY)+'px'};addEventListener('scroll',onS,{passive:true});onS();
+ // dash lengths for draw animation
+ document.querySelectorAll('#hlogo .st').forEach((p,i)=>{const l=Math.ceil(p.getTotalLength()*1.02);p.style.setProperty('--l',l);p.style.setProperty('--d',(0.15+i*0.12)+'s')});
+ // facade-style line art (traços brancos da fachada)
+ const L=document.getElementById('lines');
+ const segs=["M0,170 L330,170 L330,95 L560,95","M1040,120 L1260,120 L1260,60 L1600,60","M1120,210 L1330,210 L1330,300 L1600,300","M0,760 L210,760 L210,830 L420,830","M1180,800 L1380,800 L1380,730 L1600,730","M70,300 L70,470","M1530,420 L1530,560"];
+ segs.forEach((d,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);L.appendChild(p);const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.transition=`stroke-dashoffset 2.6s cubic-bezier(.6,.1,.2,1) ${0.6+i*0.15}s`;requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.strokeDashoffset=0))});
+ // parallax
+ const hl=document.getElementById('hlogo');let mx=0,my=0;
+ addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;hl.style.transform=`translate(${mx*-14}px,${my*-10}px)`;L.style.transform=`translate(${mx*18}px,${my*12}px)`},{passive:true});
+ // reveal
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ // tour
+ const tour=document.getElementById('salao'),imgs=[...document.querySelectorAll('#tph img')],steps=[...document.querySelectorAll('.tstep')],dots=[...document.querySelectorAll('#tdots i')],tbg=document.getElementById('tbg');let cur=-1;
+ const setT=i=>{if(i===cur)return;cur=i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));steps.forEach((m,k)=>m.classList.toggle('on',k===i));dots.forEach((m,k)=>m.classList.toggle('on',k===i));tbg.style.backgroundImage=`url("${imgs[i].src}")`};
+ const onT=()=>{const r=tour.getBoundingClientRect();const p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));setT(Math.floor(p*imgs.length))};addEventListener('scroll',onT,{passive:true});onT();
+ // services hover
+ const svs=[...document.querySelectorAll('.sv')],sp=[...document.querySelectorAll('#svpic img')],cap=document.getElementById('svcap');
+ svs.forEach(s=>s.addEventListener('mouseenter',()=>{const i=+s.dataset.i;svs.forEach(x=>x.classList.toggle('on',x===s));sp.forEach((m,k)=>m.classList.toggle('on',k===i));cap.textContent=s.querySelector('h3').textContent}));
+ // strip drift with scroll
+ const st=document.getElementById('strip'),wk=document.getElementById('trabalhos');
+ const onW=()=>{const r=wk.getBoundingClientRect();const p=(innerHeight-r.top)/(innerHeight+r.height);st.style.transform=`translateX(${(0.15-p)*Math.max(0,st.scrollWidth-innerWidth+200)}px)`};addEventListener('scroll',onW,{passive:true});onW();
+})();
+</script>
+</body>
+</html>
